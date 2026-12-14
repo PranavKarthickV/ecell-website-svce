@@ -1,122 +1,171 @@
-"use client"
 
-import { motion } from "framer-motion"
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const pillars = [
+  {
+    num: "01",
+    title: "LEARN",
+    accent: "orange",
+    description: (
+      <>
+        Develop an entrepreneurial mindset through{" "}
+        <span className="font-semibold text-foreground">
+          workshops, sessions and structured learning.
+        </span>
+      </>
+    ),
+  },
+  {
+    num: "02",
+    title: "BUILD",
+    accent: "blue",
+    description: (
+      <>
+        Turn ideas into{" "}
+        <span className="font-semibold text-foreground">
+          prototypes, ventures and real-world projects
+        </span>{" "}
+        through hands-on execution.
+      </>
+    ),
+  },
+  {
+    num: "03",
+    title: "CONNECT",
+    accent: "orange",
+    description: (
+      <>
+        Build relationships with{" "}
+        <span className="font-semibold text-foreground">
+          founders, entrepreneurs, mentors, alumni and industry professionals.
+        </span>
+      </>
+    ),
+  },
+  {
+    num: "04",
+    title: "COMPETE",
+    accent: "blue",
+    description: (
+      <>
+        Challenge yourself through{" "}
+        <span className="font-semibold text-foreground">
+          hackathons, pitch competitions and entrepreneurial events.
+        </span>
+      </>
+    ),
+  },
+];
 
 export default function Purpose() {
-  const pillars = [
-    {
-      num: "01",
-      title: "LEARN",
-      description: (
-        <>
-          <span className="text-indigo-300 font-medium">Entrepreneurship knowledge</span> through sessions, workshops, and{" "}
-          <span className="text-indigo-300 font-medium">structured learning</span>.
-        </>
-      ),
-    },
-    {
-      num: "02",
-      title: "BUILD",
-      description: (
-        <>
-          Turn ideas into <span className="text-indigo-300 font-medium">prototypes, ventures, and real projects</span> through hands-on execution.
-        </>
-      ),
-    },
-    {
-      num: "03",
-      title: "CONNECT",
-      description: (
-        <>
-          Meet <span className="text-indigo-300 font-medium">founders, entrepreneurs, industry professionals, mentors, and alumni</span>.
-        </>
-      ),
-    },
-    {
-      num: "04",
-      title: "COMPETE",
-      description: (
-        <>
-          Test ideas through <span className="text-indigo-300 font-medium">hackathons, pitch challenges, and competitions</span>, and entrepreneurial events.
-        </>
-      ),
-    },
-  ]
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden px-4 pt-36 pb-24 md:px-8 bg-[#050505] border-t border-white/10">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Heading, Subheading & Context */}
+    <section className="relative overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
+      <div className="editorial-container">
+        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-20">
+
+          {/* Introduction */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 flex flex-col justify-between"
+            className="lg:col-span-5"
           >
-            <div>
-              <span className="text-[10px] font-sans font-bold uppercase tracking-[0.3em] text-indigo-400">
-                Core Purpose
-              </span>
-
-              <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight text-white leading-none">
-                WHY E-CELL?
-              </h2>
-
-              <p className="mt-4 text-lg font-heading font-bold text-slate-200">
-                Turning student ambition into real-world action.
-              </p>
-
-              <p className="mt-6 text-xs md:text-sm leading-relaxed text-slate-400 font-sans font-normal max-w-md">
-                E-Cell SVCE provides students with a dedicated ecosystem to test ideas, acquire core entrepreneurial skills, connect with experienced mentors, and build high-impact ventures.
-              </p>
+            <div className="section-eyebrow mb-8 flex items-center gap-3">
+              <span className="h-px w-9 bg-[#F26A36]" />
+              <span>What drives us</span>
             </div>
 
-            {/* Subtle accent tag */}
-            <div className="mt-12 hidden lg:flex items-center gap-3 text-xs font-mono text-slate-500 uppercase tracking-widest border-t border-white/10 pt-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              <span>SVCE Entrepreneurship Ecosystem</span>
+            <h2 className="heading-xl max-w-xl">
+              MORE THAN
+              <br />
+              JUST AN
+              <br />
+              <span className="text-[#F26A36]">IDEA.</span>
+            </h2>
+
+            <p className="mt-8 max-w-md font-heading text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+              Turning student ambition into real-world action.
+            </p>
+
+            <p className="body-copy mt-5 max-w-md">
+              E-Cell SVCE creates an environment where students can explore
+              entrepreneurship, develop practical skills, meet experienced
+              people and take their ideas forward.
+            </p>
+
+            <div className="mt-10 flex items-center gap-3 border-t border-border pt-6">
+              <span className="h-2 w-2 rounded-full bg-[var(--color-blue)]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                SVCE Entrepreneurship Ecosystem
+              </span>
             </div>
           </motion.div>
 
-          {/* Right Column: Vertically Stacked Editorial Pillar Rows */}
-          <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
-            {pillars.map((pillar, idx) => (
-              <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="group relative py-8 md:py-10 transition-all duration-300 cursor-default"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-baseline gap-4 md:gap-8 transition-transform duration-300 ease-out group-hover:translate-x-3">
-                  {/* Number */}
-                  <span className="text-xs font-bold tracking-widest text-slate-500 group-hover:text-indigo-400 transition-colors">
-                    {pillar.num}
-                  </span>
+          {/* Four pillars */}
+          <div className="lg:col-span-7">
+            <div className="border-y border-border">
+              {pillars.map((pillar, index) => (
+                <motion.div
+                  key={pillar.title}
+                  initial={
+                    shouldReduceMotion ? false : { opacity: 0, x: 20 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: shouldReduceMotion ? 0 : index * 0.08,
+                  }}
+                  className="group border-b border-border py-7 last:border-b-0 sm:py-9"
+                >
+                  <div className="flex items-start gap-5 sm:gap-8">
+                    {/* Number */}
+                    <span
+                      className={`pt-2 text-xs font-bold tracking-widest ${
+                        pillar.accent === "orange"
+                          ? "text-[#F26A36]"
+                          : "text-[var(--color-blue)]"
+                      }`}
+                    >
+                      {pillar.num}
+                    </span>
 
-                  {/* Title & Description */}
-                  <div className="flex-1 space-y-1.5">
-                    <h3 className="text-2xl md:text-3xl font-heading font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs md:text-sm leading-relaxed text-slate-400 group-hover:text-slate-200 transition-colors font-sans font-normal">
-                      {pillar.description}
-                    </p>
-                  </div>
+                    {/* Content */}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="font-heading text-3xl font-bold tracking-[-0.05em] text-foreground transition-colors duration-300 group-hover:text-[#F26A36] sm:text-4xl md:text-5xl">
+                          {pillar.title}
+                        </h3>
 
-                  {/* Arrow Indicator */}
-                  <div className="hidden sm:block text-slate-600 group-hover:text-indigo-400 transition-colors font-mono text-sm">
-                    →
+                        <ArrowUpRight
+                          size={21}
+                          aria-hidden="true"
+                          className="shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#F26A36]"
+                        />
+                      </div>
+
+                      <p className="mt-3 max-w-lg text-sm leading-[1.85] text-muted-foreground sm:text-base">
+                        {pillar.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex justify-between text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              <span>Our foundation</span>
+              <span>01 — 04</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

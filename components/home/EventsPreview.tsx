@@ -1,167 +1,264 @@
-"use client"
 
-import Link from "next/link"
-import Image from "next/image"
-import { motion } from "framer-motion"
-import { ArrowRight, Calendar, MapPin, Sparkles } from "lucide-react"
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  CalendarDays,
+  MapPin,
+  MoveUpRight,
+} from "lucide-react";
+
+const featuredEvent = {
+  title: "E-Cell Inauguration Ceremony 2024–2025",
+  category: "Inauguration",
+  date: "October 29, 2024",
+  location: "Function Hall, SVCE",
+  description:
+    "Official inauguration of SVCE E-Cell featuring keynote address by Mr. T. Vignesh (Associate Business Facilitating Officer, Bureau for facilitating MSME) and Guest of Honour Dr. T.J. Jeyaprabha.",
+  image: "/events/inguarartion.jpg",
+};
+
+const pastEvents = [
+  {
+    title: "IITM Research Park Hack Day – Hardware Meetup",
+    category: "Meetup",
+    date: "October 2024",
+    location: "IITM Research Park",
+    description:
+      "A hardware enthusiasts meetup featuring speaker sessions, an ideathon, and discussions on hardware innovation.",
+    image: "/events/researchpark.jpg",
+  },
+  {
+    title: "Calibrations 2024 – Pitch Wars",
+    category: "Competition",
+    date: "September 2024",
+    location: "SVCE Campus",
+    description:
+      "A pitching competition where teams developed business strategies and presented their business models.",
+    image: "/events/pitchwars.jpg",
+  },
+  {
+    title: "IIT Madras E-Summit & E-Auction",
+    category: "Summit",
+    date: "March 1, 2025",
+    location: "IIT Madras",
+    description:
+      "SVCE E-Cell members participated in investment simulations and startup valuation challenges.",
+    image: "/events/iit_2025.jpg",
+  },
+];
 
 export default function EventsPreview() {
-  const featuredEvent = {
-    title: "E-Cell Inauguration Ceremony 2024-2025",
-    category: "Inauguration",
-    date: "October 29, 2024",
-    location: "Function Hall, SVCE",
-    description: "Official inauguration of SVCE E-Cell featuring keynote address by Mr. T. Vignesh (Associate Business Facilitating Officer, Bureau for facilitating MSME) and Guest of Honour Dr. T.J. Jeyaprabha.",
-    image: "/events/inguarartion.jpg",
-  }
-
-  const secondaryEvents = [
-    {
-      title: "IITM Research Park Hack Day - Hardware Meetup",
-      category: "Meetup",
-      date: "October 2024",
-      location: "IITM Research Park",
-      description: "Exclusive hardware enthusiasts meetup featuring speaker sessions, ideathon, and open discussions on hardware innovation.",
-      image: "/events/researchpark.jpg",
-    },
-    {
-      title: "Calibrations 2024 - Pitch Wars",
-      category: "Competition",
-      date: "September 2024",
-      location: "SVCE Campus",
-      description: "High-energy pitching competition where teams developed distinct business strategies and presented persuasive business models.",
-      image: "/events/pitchwars.jpg",
-    },
-    {
-      title: "IIT Madras E-Summit & E-Auction",
-      category: "Summit",
-      date: "March 1, 2025",
-      location: "IIT Madras",
-      description: "SVCE E-Cell members participated in real-world investment simulations and startup valuation challenges.",
-      image: "/events/iit_2025.jpg",
-    },
-  ]
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative px-4 py-24 md:px-8 bg-[#050505] border-t border-white/10">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
+      <div className="editorial-container">
+
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/10 pb-8"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="mb-12 grid gap-8 border-b border-border pb-9 sm:mb-14 md:grid-cols-12 md:items-end"
         >
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400">Campus & Regional Events</span>
-            <h2 className="mt-2 text-4xl font-black tracking-tight text-white md:text-6xl">
-              Where Innovators Collide.
+          <div className="md:col-span-8">
+            <div className="section-eyebrow mb-8 flex items-center gap-3">
+              <span className="h-px w-9 bg-[#F26A36]" />
+              <span>Campus & regional events</span>
+            </div>
+
+            <h2 className="heading-xl max-w-4xl">
+              WHERE INNOVATORS
+              <br />
+              <span className="text-[var(--color-blue)]">
+                COME TOGETHER.
+              </span>
             </h2>
           </div>
 
-          <Link
-            href="/events"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-400 hover:text-indigo-300 transition-colors"
-          >
-            View All Events
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="md:col-span-4">
+            <p className="body-copy max-w-md">
+              A look back at the events, ideas and experiences that have
+              brought our entrepreneurship community together.
+            </p>
+
+            <Link
+              href="/events"
+              className="group mt-6 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F26A36] transition-colors hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            >
+              Explore all events
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </motion.div>
 
-        {/* Layout Grid: Featured Left, Secondary List Right */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Main Featured Event Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
+        {/* Events layout */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+
+          {/* Featured event */}
+          <motion.article
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7 }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#090b10] p-6 md:p-8 lg:col-span-7 shadow-2xl transition-all duration-300 hover:border-indigo-500/30"
+            className="group overflow-hidden border border-border bg-card lg:col-span-7"
           >
-            <div className="relative h-64 md:h-80 w-full overflow-hidden rounded-2xl bg-[#141822]">
+            {/* Featured image */}
+            <div className="relative aspect-[16/10] overflow-hidden bg-muted sm:aspect-[16/9]">
               <Image
                 src={featuredEvent.image}
                 alt={featuredEvent.title}
                 fill
-                className="object-cover transition duration-700 group-hover:scale-105"
+                priority={false}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-black/70 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-300 backdrop-blur-md">
-                <Sparkles className="h-3 w-3" />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
+              />
+
+              <span className="absolute left-5 top-5 bg-[#F26A36] px-4 py-2 text-[9px] font-bold uppercase tracking-[0.18em] text-white">
                 {featuredEvent.category}
-              </div>
+              </span>
+
+              <span className="absolute bottom-5 left-5 text-[9px] font-bold uppercase tracking-[0.2em] text-white">
+                Featured archive event
+              </span>
             </div>
 
-            <div className="mt-6 space-y-3">
-              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-400">
-                <div className="flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-indigo-400" />
-                  <span>{featuredEvent.date}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-400" />
-                  <span>{featuredEvent.location}</span>
-                </div>
+            {/* Featured content */}
+            <div className="p-5 sm:p-7 lg:p-8">
+              <div className="mb-5 flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-2">
+                  <CalendarDays
+                    size={15}
+                    className="text-[#F26A36]"
+                    aria-hidden="true"
+                  />
+                  {featuredEvent.date}
+                </span>
+
+                <span className="inline-flex items-center gap-2">
+                  <MapPin
+                    size={15}
+                    className="text-[var(--color-blue)]"
+                    aria-hidden="true"
+                  />
+                  {featuredEvent.location}
+                </span>
               </div>
 
-              <h3 className="text-2xl font-black text-white group-hover:text-indigo-300 transition-colors">
+              <h3 className="font-heading text-2xl font-bold leading-tight tracking-[-0.04em] text-foreground transition-colors duration-300 group-hover:text-[#F26A36] sm:text-3xl">
                 {featuredEvent.title}
               </h3>
 
-              <p className="text-sm leading-relaxed text-slate-300 font-normal">
+              <p className="body-copy mt-4">
                 {featuredEvent.description}
               </p>
-            </div>
 
-            <div className="mt-6 pt-4 border-t border-white/5">
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-400 group-hover:text-white transition-colors"
+                className="mt-7 inline-flex items-center gap-3 border-t border-border pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-blue)] transition-colors hover:text-[#F26A36] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
-                Read Event Highlights
-                <ArrowRight className="h-4 w-4" />
+                View event archive
+                <MoveUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
-          </motion.div>
+          </motion.article>
 
-          {/* Secondary Events List */}
+          {/* Supporting events */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            {secondaryEvents.map((evt, idx) => (
-              <motion.div
-                key={evt.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+            {pastEvents.map((event, index) => (
+              <motion.article
+                key={event.title}
+                initial={
+                  shouldReduceMotion ? false : { opacity: 0, x: 20 }
+                }
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: shouldReduceMotion ? 0 : index * 0.08,
+                }}
+                className="group flex flex-1 flex-col justify-between border border-border bg-card p-4 transition-colors duration-300 hover:border-[#F26A36]/50 sm:p-5"
               >
-                <Link
-                  href="/events"
-                  className="group flex flex-col justify-between rounded-3xl border border-white/10 bg-[#090b10] p-6 transition-all duration-300 hover:border-indigo-500/30 hover:bg-[#0e111a]"
-                >
-                  <div className="flex items-center justify-between text-xs font-semibold text-indigo-400">
-                    <span className="rounded-full bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 text-[9px] uppercase tracking-widest">
-                      {evt.category}
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="bg-[var(--color-blue)]/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--color-blue)]">
+                      {event.category}
                     </span>
-                    <span className="text-slate-400">{evt.date}</span>
+
+                    <span className="text-[10px] font-medium text-muted-foreground">
+                      {event.date}
+                    </span>
                   </div>
 
-                  <h4 className="mt-3 text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
-                    {evt.title}
-                  </h4>
+                  <div className="mt-4 flex gap-4">
+                    <div className="relative h-20 w-24 shrink-0 overflow-hidden bg-muted sm:h-24 sm:w-28">
+                      <Image
+                        src={event.image}
+                        alt={event.title}
+                        fill
+                        sizes="112px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
 
-                  <p className="mt-2 text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                    {evt.description}
-                  </p>
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-[#F26A36] sm:text-lg">
+                        {event.title}
+                      </h3>
 
-                  <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 group-hover:text-indigo-300 transition-colors border-t border-white/5 pt-3">
-                    <span>{evt.location}</span>
-                    <span>→</span>
+                      <p className="mt-2 line-clamp-2 text-xs leading-[1.7] text-muted-foreground">
+                        {event.description}
+                      </p>
+                    </div>
                   </div>
-                </Link>
-              </motion.div>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                  <span className="inline-flex min-w-0 items-center gap-2 text-[10px] font-medium text-muted-foreground">
+                    <MapPin
+                      size={13}
+                      className="shrink-0 text-[var(--color-blue)]"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{event.location}</span>
+                  </span>
+
+                  <ArrowRight
+                    size={15}
+                    className="shrink-0 text-[#F26A36] transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
+
+        {/* Archive note */}
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            Event archive highlights
+          </span>
+
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            2024 — 2025
+          </span>
+        </div>
       </div>
     </section>
-  )
+  );
 }

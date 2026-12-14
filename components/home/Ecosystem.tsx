@@ -1,157 +1,268 @@
-"use client"
 
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { ExternalLink, Users, Code, Award, Building2 } from "lucide-react"
+"use client";
+
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Users,
+  Code,
+  Award,
+  Building2,
+} from "lucide-react";
+
+const pillars = [
+  {
+    number: "01",
+    title: "Alumni Network",
+    description:
+      "Connect with SVCE alumni exploring entrepreneurship and innovation across industries.",
+    href: "/alumni",
+    icon: Users,
+  },
+  {
+    number: "02",
+    title: "Founders & Entrepreneurs",
+    description:
+      "Discover opportunities for peer learning and collaboration with student and alumni founders.",
+    href: "/ecosystem#founders",
+    icon: Code,
+  },
+  {
+    number: "03",
+    title: "Mentors & Experts",
+    description:
+      "Learn from experienced people across product development, business and entrepreneurship.",
+    href: "/ecosystem#mentors",
+    icon: Award,
+  },
+  {
+    number: "04",
+    title: "Industry Connections",
+    description:
+      "Explore connections with businesses, startup networks and the wider innovation ecosystem.",
+    href: "/ecosystem#industry",
+    icon: Building2,
+  },
+];
+
+const guildFocusAreas = [
+  "Product & Hardware Hackathons",
+  "Rapid MVP Prototyping",
+  "Technical Mentorship",
+  "Peer Code & Strategy Reviews",
+];
 
 export default function Ecosystem() {
-  const pillars = [
-    {
-      title: "Alumni Network",
-      desc: "Connect with SVCE alumni leading tech ventures & corporate innovation globally.",
-      href: "/alumni",
-      icon: Users,
-    },
-    {
-      title: "Founders & Entrepreneurs",
-      desc: "Peer learning & collaboration with active student & alumni founders.",
-      href: "/ecosystem#founders",
-      icon: Code,
-    },
-    {
-      title: "Mentors & Experts",
-      desc: "Direct guidance on product development, legal structures & fundraising.",
-      href: "/ecosystem#mentors",
-      icon: Award,
-    },
-    {
-      title: "Industry Connections",
-      desc: "Partnerships with MSME, startup hubs, and regional innovation ecosystems.",
-      href: "/ecosystem#industry",
-      icon: Building2,
-    },
-  ]
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative px-4 py-24 md:px-8 bg-[#050505] border-t border-white/10">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
+      {/* Background detail */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-[var(--color-blue)]/[0.07] blur-[130px]"
+      />
+
+      <div className="editorial-container relative">
+
+        {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65 }}
+          className="mb-12 grid gap-8 md:mb-14 lg:grid-cols-12 lg:items-end"
         >
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400">The E-Cell Ecosystem</span>
-          <h2 className="mt-3 text-4xl font-black tracking-tight text-white md:text-6xl">
-            People, Communities & Opportunities
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-400">
-            A thriving ecosystem connecting student builders with mentors, alumni, and industry partners to help ideas move forward.
+          <div className="lg:col-span-8">
+            <div className="section-eyebrow mb-8 flex items-center gap-3">
+              <span className="h-px w-9 bg-[#F26A36]" />
+              <span>Beyond the classroom</span>
+            </div>
+
+            <h2 className="heading-xl max-w-4xl">
+              PEOPLE.
+              <br />
+              <span className="text-[#F26A36]">COMMUNITY.</span>
+              <br />
+              OPPORTUNITY.
+            </h2>
+          </div>
+
+          <p className="body-copy max-w-md lg:col-span-4 lg:pb-1">
+            Entrepreneurship grows through collaboration. Connect with
+            people, communities and networks that help ideas move forward.
           </p>
         </motion.div>
 
-        {/* Featured Card: BUILDERS GUILD */}
+        {/* Featured Builders Guild */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="relative mb-12 overflow-hidden rounded-[2.5rem] border border-indigo-500/30 bg-gradient-to-br from-[#0e1220] via-[#090c15] to-[#05060a] p-8 md:p-12 shadow-[0_20px_70px_rgba(79,70,229,0.15)]"
+          className="relative mb-16 overflow-hidden border border-border bg-card p-6 transition-colors duration-300 sm:p-9 lg:mb-20 lg:p-12"
         >
-          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+          {/* Decorative accent */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#F26A36]/[0.08] blur-[110px]"
+          />
 
-          <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-300">
-                Flagship Initiative
+          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+
+            {/* Guild introduction */}
+            <div className="lg:col-span-7">
+              <div className="mb-7 inline-flex items-center gap-3 border border-[#F26A36]/30 bg-[#F26A36]/10 px-4 py-2">
+                <span className="h-2 w-2 bg-[#F26A36]" />
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#F26A36]">
+                  Featured community
+                </span>
               </div>
 
-              <h3 className="text-3xl font-black tracking-tight text-white md:text-5xl">
-                E-Cell Builders Guild
+              <h3 className="font-heading text-3xl font-bold leading-[1.02] tracking-[-0.055em] text-foreground sm:text-4xl lg:text-5xl">
+                E-CELL
+                <br />
+                <span className="text-[#F26A36]">BUILDERS GUILD.</span>
               </h3>
 
-              <p className="text-base leading-relaxed text-slate-300 md:text-lg max-w-3xl">
-                An exclusive technical and product builder community by E-Cell SVCE focused on rapid execution, open-source building, hackathons, and empowering student engineers to build production-grade software and hardware.
+              <p className="body-copy mt-6 max-w-2xl">
+                A technical and product-building community by E-Cell SVCE
+                focused on rapid execution, open-source building,
+                hackathons and empowering student engineers to create
+                meaningful products.
               </p>
 
-              <div className="pt-4">
-                <a
-                  href="https://e-cell-builders-guild.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-2xl bg-indigo-600 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all hover:bg-indigo-500 hover:shadow-[0_10px_30px_rgba(79,70,229,0.4)] hover:-translate-y-0.5"
-                >
-                  Explore Builders Guild
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </div>
+              <a
+                href="https://e-cell-builders-guild.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 inline-flex min-h-13 items-center gap-5 bg-[#F26A36] px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#D95728] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-card"
+              >
+                Explore Builders Guild
+                <ExternalLink
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                />
+              </a>
             </div>
 
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="w-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Guild Focus Areas</span>
-                <ul className="mt-4 space-y-3 text-sm text-slate-200">
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-indigo-400" />
-                    <span>Product & Hardware Hackathons</span>
+            {/* Guild focus areas */}
+            <div className="border-t border-border pt-8 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Areas of focus
+              </span>
+
+              <ul className="mt-6 space-y-5">
+                {guildFocusAreas.map((item, index) => (
+                  <li key={item} className="flex items-center gap-4">
+                    <span className="text-xs font-bold text-[#F26A36]">
+                      0{index + 1}
+                    </span>
+
+                    <span className="text-sm font-medium text-foreground/80">
+                      {item}
+                    </span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-indigo-400" />
-                    <span>Rapid MVP Prototyping</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-indigo-400" />
-                    <span>Technical Mentorship</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <span className="h-2 w-2 rounded-full bg-indigo-400" />
-                    <span>Peer Code & Strategy Reviews</span>
-                  </li>
-                </ul>
-              </div>
+                ))}
+              </ul>
             </div>
           </div>
         </motion.div>
 
-        {/* 4 Ecosystem Pillars */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon
+        {/* Ecosystem connections heading */}
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <span className="section-eyebrow">
+              The wider network
+            </span>
+
+            <h3 className="mt-3 max-w-xl font-heading text-2xl font-bold tracking-[-0.04em] text-foreground sm:text-3xl">
+              A community that moves ideas forward.
+            </h3>
+          </div>
+
+          <Link
+            href="/ecosystem"
+            className="group inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#F26A36] transition-colors hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          >
+            Explore ecosystem
+            <ArrowUpRight
+              size={15}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+
+        {/* Ecosystem connections */}
+        <div className="grid grid-cols-1 border-y border-border sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map((pillar, index) => {
+            const Icon = pillar.icon;
+
             return (
               <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={pillar.number}
+                initial={
+                  shouldReduceMotion ? false : { opacity: 0, y: 20 }
+                }
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  delay: shouldReduceMotion ? 0 : index * 0.08,
+                }}
+                className={`${
+                  index > 0
+                    ? "border-t border-border sm:border-l sm:border-t-0"
+                    : ""
+                } ${
+                  index === 2
+                    ? "lg:border-l"
+                    : ""
+                }`}
               >
                 <Link
                   href={pillar.href}
-                  className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#090b10] p-7 transition-all duration-300 hover:border-indigo-500/40 hover:bg-[#0e111a] hover:-translate-y-1"
+                  className="group flex h-full flex-col px-5 py-8 transition-colors duration-300 hover:bg-muted/40 sm:px-7 lg:px-6 xl:px-8"
                 >
-                  <div>
-                    <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-indigo-400 group-hover:bg-indigo-500/20 group-hover:text-indigo-300 transition-colors">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h4 className="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">
-                      {pillar.title}
-                    </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                      {pillar.desc}
-                    </p>
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="text-xs font-bold tracking-widest text-[#F26A36]">
+                      {pillar.number}
+                    </span>
+
+                    <Icon
+                      size={21}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className="text-[var(--color-blue)] transition-colors duration-300 group-hover:text-[#F26A36]"
+                    />
                   </div>
 
-                  <div className="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-400 group-hover:text-white transition-colors">
-                    <span>Learn More</span>
-                    <span>→</span>
+                  <h4 className="font-heading text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-[#F26A36]">
+                    {pillar.title}
+                  </h4>
+
+                  <p className="mt-3 flex-1 text-xs leading-[1.9] text-muted-foreground sm:text-sm">
+                    {pillar.description}
+                  </p>
+
+                  <div className="mt-8 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground transition-colors group-hover:text-[#F26A36]">
+                    Learn more
+                    <ArrowUpRight
+                      size={14}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </div>
                 </Link>
               </motion.div>
-            )
+            );
           })}
         </div>
       </div>
     </section>
-  )
+  );
 }
