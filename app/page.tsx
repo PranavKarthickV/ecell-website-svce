@@ -12,6 +12,7 @@ import Network from "@/components/home/Network";
 import FinalCTA from "@/components/home/FinalCTA";
 import ServiceModal from "@/components/ServiceModal";
 import EventsPreview from "@/components/home/EventsPreview";
+import ScrollProgress from "@/components/home/ScrollProgress";
 
 export default function Home() {
   const [selectedServiceIndex, setSelectedServiceIndex] =
@@ -24,25 +25,46 @@ export default function Home() {
 
   return (
     <>
-      <main id="main-content" className="page-container relative bg-grid">
-        <Hero />
+      <main
+        id="main-content"
+        className="page-container relative bg-grid topographic-bg"
+      >
+        <div id="hero" className="scroll-mt-24">
+          <Hero />
+        </div>
 
-        <Purpose />
+        <div id="purpose" className="scroll-mt-24">
+          <Purpose />
+        </div>
 
-        <Programs
-          onSelectService={(index) => setSelectedServiceIndex(index)}
-        />
+        <div id="programs" className="scroll-mt-24">
+          <Programs
+            onSelectService={(index) => setSelectedServiceIndex(index)}
+          />
+        </div>
 
-        <ImpactStats />
+        <div id="impact" className="scroll-mt-24">
+          <ImpactStats />
+        </div>
 
-        <EventsPreview />
+        <div id="events" className="scroll-mt-24">
+          <EventsPreview />
+        </div>
 
-        <Ecosystem />
+        <div id="ecosystem" className="scroll-mt-24">
+          <Ecosystem />
+        </div>
 
-        <Network />
+        <div id="network" className="scroll-mt-24">
+          <Network />
+        </div>
 
-        <FinalCTA />
+        <div id="contact" className="scroll-mt-24">
+          <FinalCTA />
+        </div>
       </main>
+
+      <ScrollProgress />
 
       {selectedService && (
         <ServiceModal

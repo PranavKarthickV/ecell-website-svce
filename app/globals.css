@@ -650,3 +650,129 @@
     transform: none;
   }
 }
+
+
+/* =========================================
+   11. HOMEPAGE MOTION & BACKGROUND SYSTEM
+========================================= */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --motion-fast: 220ms;
+  --motion-normal: 500ms;
+  --motion-slow: 850ms;
+}
+
+/* Subtle topographic contour background */
+
+.topographic-bg {
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700' fill='none'%3E%3Cg stroke='%23171717' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M-80 120C80 20 190 20 310 100S520 210 650 120 850 20 980 100'/%3E%3Cpath d='M-80 145C80 45 190 45 310 125S520 235 650 145 850 45 980 125'/%3E%3Cpath d='M-80 170C80 70 190 70 310 150S520 260 650 170 850 70 980 150'/%3E%3Cpath d='M-80 195C80 95 190 95 310 175S520 285 650 195 850 95 980 175'/%3E%3Cpath d='M-80 420C80 320 190 320 310 400S520 510 650 420 850 320 980 400'/%3E%3Cpath d='M-80 445C80 345 190 345 310 425S520 535 650 445 850 345 980 425'/%3E%3Cpath d='M-80 470C80 370 190 370 310 450S520 560 650 470 850 370 980 450'/%3E%3Cpath d='M-80 495C80 395 190 395 310 475S520 585 650 495 850 395 980 475'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-size:
+    32px 32px,
+    900px 700px;
+
+  background-position:
+    0 0,
+    center top;
+
+  background-repeat:
+    repeat,
+    repeat;
+
+  animation: topographic-drift 90s linear infinite;
+}
+
+/* Softer contour lines in dark mode */
+
+.dark .topographic-bg {
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700' fill='none'%3E%3Cg stroke='%23F5F2EA' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M-80 120C80 20 190 20 310 100S520 210 650 120 850 20 980 100'/%3E%3Cpath d='M-80 145C80 45 190 45 310 125S520 235 650 145 850 45 980 125'/%3E%3Cpath d='M-80 170C80 70 190 70 310 150S520 260 650 170 850 70 980 150'/%3E%3Cpath d='M-80 195C80 95 190 95 310 175S520 285 650 195 850 95 980 175'/%3E%3Cpath d='M-80 420C80 320 190 320 310 400S520 510 650 420 850 320 980 400'/%3E%3Cpath d='M-80 445C80 345 190 345 310 425S520 535 650 445 850 345 980 425'/%3E%3Cpath d='M-80 470C80 370 190 370 310 450S520 560 650 470 850 370 980 450'/%3E%3Cpath d='M-80 495C80 395 190 395 310 475S520 585 650 495 850 395 980 475'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Very slow background movement: atmospheric, not distracting */
+
+@keyframes topographic-drift {
+  from {
+    background-position: 0 0, center top;
+  }
+
+  to {
+    background-position: 0 0, 120px 80px;
+  }
+}
+
+/* Shared reveal helper for CSS-based elements */
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--motion-normal) var(--motion-ease),
+    transform var(--motion-normal) var(--motion-ease);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Consistent interactive hover movement */
+
+.motion-hover {
+  transition:
+    transform var(--motion-normal) var(--motion-ease),
+    border-color var(--motion-normal) var(--motion-ease),
+    box-shadow var(--motion-normal) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topographic-bg {
+    animation: none;
+  }
+
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .motion-hover {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   12. HIDE DEFAULT SCROLLBAR
+========================================= */
+
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Keep homepage content clear of the fixed section navigation */
+
+@media (min-width: 1024px) {
+  #main-content {
+    padding-right: 7.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  #main-content {
+    padding-right: 8.5rem;
+  }
+}

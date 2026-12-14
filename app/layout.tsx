@@ -108,7 +108,7 @@ export default function RootLayout({
 
           <div className="relative flex min-h-screen flex-col page-container">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <div className="flex-1">{children}</div>
             <Footer />
           </div>
 
