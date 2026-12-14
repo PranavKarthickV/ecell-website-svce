@@ -1,271 +1,436 @@
-"use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Mail, MapPin, MessageCircle, Instagram, Linkedin, ArrowRight, Send, CheckCircle2, AlertCircle } from "lucide-react"
-import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground"
+"use client";
+
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  Mail,
+  MapPin,
+  MessageCircle,
+  Instagram,
+  Linkedin,
+  ArrowUpRight,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight,
+} from "lucide-react";
+import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground";
 
 const communityLinks = [
   {
     name: "WhatsApp Community",
-    description: "Join our official daily log and community group for real-time updates and venture news.",
+    description:
+      "Join our community for real-time updates, announcements and venture news.",
     link: "https://chat.whatsapp.com/Gf3tw3YTHLwLpiOtGofj1Q",
-    icon: <MessageCircle className="w-5 h-5 text-green-400" />,
+    icon: MessageCircle,
+    label: "COMMUNITY",
   },
   {
     name: "Instagram",
-    description: "Follow us for event highlights, founder stories, and behind-the-scenes content.",
+    description:
+      "Explore event highlights, founder stories and moments from our ecosystem.",
     link: "https://www.instagram.com/ecell.svce?igshid=YmMyMTA2M2Y%3D",
-    icon: <Instagram className="w-5 h-5 text-pink-400" />,
+    icon: Instagram,
+    label: "SOCIAL",
   },
   {
     name: "LinkedIn",
-    description: "Connect with our professional network and keep track of our corporate partnerships.",
+    description:
+      "Connect with our professional network and discover collaboration opportunities.",
     link: "https://www.linkedin.com/company/e-cell-svce/",
-    icon: <Linkedin className="w-5 h-5 text-blue-400" />,
+    icon: Linkedin,
+    label: "PROFESSIONAL",
   },
-]
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function ContactPage() {
+  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = shouldReduceMotion === true;
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [errorMessage, setErrorMessage] = useState("")
+  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-    if (errorMessage) setErrorMessage("")
-  }
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setErrorMessage("Please fill in all required fields.")
-      return
+    if (errorMessage) setErrorMessage("");
+    if (isSubmitted) setIsSubmitted(false);
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.message.trim()
+    ) {
+      setErrorMessage("Please fill in all required fields.");
+      return;
     }
 
-    setIsSubmitting(true)
-    setErrorMessage("")
+    setIsSubmitting(true);
+    setErrorMessage("");
 
     try {
-      // Simulate form submission delay
-      await new Promise((resolve) => setTimeout(resolve, 800))
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      setFormData({ name: "", email: "", subject: "", message: "" })
+      // Replace this simulation with your actual API endpoint.
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      setIsSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
     } catch {
-      setIsSubmitting(false)
-      setErrorMessage("Something went wrong. Please try again or email us directly.")
+      setErrorMessage(
+        "Something went wrong. Please try again or email us directly."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-  }
+  };
+
+  const inputClass =
+    "w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all duration-200 focus:border-[#F26A36] focus:ring-2 focus:ring-[#F26A36]/10";
 
   return (
-    <div className="page-container relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 font-sans">
-      {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <motion.section
-        className="relative min-h-[380px] overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-12 border-b border-white/10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Background Visual Layer */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-full h-full">
-          <ParticleDriftBackground opacity={0.35} speed={0.35} density={0.6} size={0.9} />
+    <main className="page-container relative min-h-screen overflow-x-hidden bg-background text-foreground">
+
+      {/* HERO */}
+      <section className="relative flex min-h-[580px] items-end overflow-hidden border-b border-border px-6 pb-16 pt-36 sm:px-10 md:min-h-[650px] md:px-16 md:pb-24">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <ParticleDriftBackground
+            opacity={0.22}
+            speed={0.3}
+            density={0.5}
+            size={0.8}
+          />
+
           <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]"
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(242,106,54,0.10),transparent_38%)]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/20 to-background"
           />
         </div>
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 mx-auto max-w-4xl text-left">
-          <p className="mb-4 inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400 border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 rounded-full">
-            CONTACT / E-CELL SVCE
-          </p>
-          <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white">
-            Get in Touch
-          </h1>
-          <motion.p
-            className="text-base sm:text-lg md:text-xl leading-relaxed text-slate-400 font-normal italic max-w-2xl"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{
+              duration: reduceMotion ? 0 : 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
-            &quot;Empowering the next generation of visionary founders through innovation, mentorship, and world-class incubation.&quot;
-          </motion.p>
-        </div>
-      </motion.section>
+            <div className="mb-8 flex items-center gap-3">
+              <span className="h-px w-9 bg-[#F26A36]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#F26A36]">
+                CONTACT / E-CELL SVCE
+              </span>
+            </div>
 
-      {/* ── Contact Info + Form Section ──────────────────────────────────── */}
-      <div className="px-6 py-24 md:px-12">
+            <h1 className="max-w-5xl text-[clamp(3.5rem,10vw,9rem)] font-black leading-[0.84] tracking-[-0.075em]">
+              LET&apos;S START
+              <br />
+              <span className="text-[#F26A36]">A CONVERSATION.</span>
+            </h1>
+
+            <div className="mt-10 flex flex-col justify-between gap-8 border-t border-border pt-6 md:flex-row md:items-end">
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Every meaningful collaboration begins somewhere. Have an idea,
+                a question, or an opportunity? We&apos;d love to hear from you.
+              </p>
+
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="h-2 w-2 rounded-full bg-[#F26A36]" />
+                WE&apos;RE LISTENING
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="pointer-events-none absolute right-8 top-40 hidden select-none text-[180px] font-black leading-none tracking-tighter text-foreground/[0.025] lg:block">
+          08
+        </div>
+      </section>
+
+      {/* CONTACT DETAILS + FORM */}
+      <section className="px-6 py-24 sm:px-10 md:px-16 md:py-32">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
-            {/* LEFT COLUMN: Editorial Contact Information */}
-            <div className="lg:col-span-5 space-y-12">
-              
-              {/* 01 / EMAIL */}
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                  01 / EMAIL
+
+          <div className="mb-16 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#F26A36]">
+                01 / GET IN TOUCH
+              </p>
+              <h2 className="max-w-2xl text-4xl font-black leading-[0.95] tracking-[-0.055em] sm:text-5xl md:text-6xl">
+                GOOD THINGS
+                <br />
+                <span className="text-muted-foreground">START WITH A HELLO.</span>
+              </h2>
+            </div>
+
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Whether you&apos;re a student, founder, mentor or organisation,
+              there&apos;s a place for you in our ecosystem.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
+
+            {/* LEFT: CONTACT INFORMATION */}
+            <div className="space-y-12 lg:col-span-5">
+
+              {/* EMAIL */}
+              <div className="border-t border-border pt-6">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F26A36]">
+                    01 / EMAIL
+                  </span>
+                  <Mail className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+
+                <h3 className="mb-3 text-2xl font-bold tracking-tight">
                   Direct Contact
                 </h3>
-                <div className="flex items-center gap-3 pt-1">
-                  <div className="w-10 h-10 rounded-2xl border border-white/10 bg-[#090a10] flex items-center justify-center text-indigo-400">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <a
-                    href="mailto:ecell@svce.ac.in"
-                    className="text-base sm:text-lg font-semibold text-slate-200 hover:text-indigo-300 transition-colors"
-                  >
-                    ecell@svce.ac.in
-                  </a>
-                </div>
+
+                <a
+                  href="mailto:ecell@svce.ac.in"
+                  className="group inline-flex items-center gap-2 text-lg font-medium text-muted-foreground transition-colors hover:text-[#F26A36] sm:text-xl"
+                >
+                  ecell@svce.ac.in
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </a>
               </div>
 
-              {/* 02 / LOCATION */}
-              <div className="space-y-4 pt-6 border-t border-white/10">
-                <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                  02 / LOCATION
+              {/* LOCATION */}
+              <div className="border-t border-border pt-6">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F26A36]">
+                    02 / LOCATION
+                  </span>
+                  <MapPin className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Campus Address
+
+                <h3 className="mb-3 text-2xl font-bold tracking-tight">
+                  Find Us Here
                 </h3>
-                <div className="flex items-start gap-3.5 pt-1">
-                  <div className="w-10 h-10 rounded-2xl border border-white/10 bg-[#090a10] flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-                    Sri Venkateswara College of Engineering<br />
-                    Pennalur Village, Sriperumbudur Tk<br />
-                    Tamil Nadu, India 602117
-                  </p>
-                </div>
+
+                <p className="max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
+                  Sri Venkateswara College of Engineering
+                  <br />
+                  Pennalur Village, Sriperumbudur Tk
+                  <br />
+                  Tamil Nadu, India 602117
+                </p>
               </div>
 
-              {/* 03 / COMMUNITY & SOCIAL */}
-              <div className="space-y-6 pt-6 border-t border-white/10">
-                <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                  03 / SOCIAL &amp; COMMUNITY
+              {/* SOCIAL LINKS */}
+              <div className="border-t border-border pt-6">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F26A36]">
+                    03 / OUR COMMUNITY
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Join Our Channels
+
+                <h3 className="mb-2 text-2xl font-bold tracking-tight">
+                  Stay Connected.
                 </h3>
 
-                <div className="space-y-4">
-                  {communityLinks.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-start gap-4 p-5 rounded-2xl border border-white/10 bg-[#090a10] shadow-2xl transition-all duration-300 hover:border-indigo-500/40 hover:-translate-y-1"
-                    >
-                      <div className="p-3 rounded-xl border border-white/10 bg-white/[0.03] group-hover:scale-110 transition-transform">
-                        {item.icon}
-                      </div>
-                      <div className="space-y-1 flex-1">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
+                <p className="mb-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  Follow our journey, meet the community and stay updated on
+                  what&apos;s happening across E-Cell SVCE.
+                </p>
+
+                <div className="divide-y divide-border border-y border-border">
+                  {communityLinks.map((item, index) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <motion.a
+                        key={item.name}
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        initial={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.4,
+                          delay: reduceMotion ? 0 : index * 0.08,
+                        }}
+                        className="group flex items-center gap-4 py-5 transition-colors"
+                      >
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-muted transition-all duration-300 group-hover:border-[#F26A36]/40 group-hover:bg-[#F26A36]/10">
+                          <Icon className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-[#F26A36]" />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                            {item.label}
+                          </p>
+                          <h4 className="mt-1 text-base font-bold transition-colors group-hover:text-[#F26A36]">
                             {item.name}
                           </h4>
-                          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-indigo-300 group-hover:translate-x-1 transition-all" />
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                            {item.description}
+                          </p>
                         </div>
-                        <p className="text-xs text-slate-400 leading-relaxed font-normal">
-                          {item.description}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
+
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#F26A36]" />
+                      </motion.a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Dark Editorial Contact Form */}
+            {/* RIGHT: CONTACT FORM */}
             <div className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#090a10] p-8 sm:p-10 shadow-2xl">
-                {/* Subtle Ambient Glow inside form card */}
+              <motion.div
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: reduceMotion ? 0 : 0.65 }}
+                className="relative overflow-hidden border border-border bg-card p-6 sm:p-9 md:p-11"
+              >
                 <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(99,102,241,0.08),transparent_60%)]"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-[#F26A36]/[0.045] blur-3xl"
                 />
 
-                <div className="relative z-10 space-y-6">
-                  <div>
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                      MESSAGE US
+                <div className="relative z-10">
+                  <div className="mb-10 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.25em] text-[#F26A36]">
+                        02 / SEND US A MESSAGE
+                      </p>
+                      <h2 className="text-3xl font-black tracking-[-0.05em] sm:text-4xl">
+                        What&apos;s on your mind?
+                      </h2>
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                        Tell us a little about what you&apos;re looking for.
+                        Our team would be happy to connect.
+                      </p>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                      Send a Message
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                      Have a query or proposal? Fill out the form below and our team will reach out.
-                    </p>
+
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border text-[#F26A36] sm:flex">
+                      <Send className="h-5 w-5" />
+                    </div>
                   </div>
 
-                  {/* Feedback Banner */}
-                  {isSubmitted && (
-                    <div className="flex items-center gap-3 p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold">
-                      <CheckCircle2 className="w-5 h-5 shrink-0" />
-                      <span>Thank you! Your message has been sent successfully. We will get back to you shortly.</span>
-                    </div>
-                  )}
+                  <AnimatePresence mode="wait">
+                    {isSubmitted && (
+                      <motion.div
+                        key="success"
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mb-6 flex items-start gap-3 border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-600 dark:text-emerald-400"
+                        role="status"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+                        <div>
+                          <p className="font-bold">Thank you for reaching out!</p>
+                          <p className="mt-1 text-xs opacity-80">
+                            Your form passed the demo submission. Connect a
+                            backend to receive messages from visitors.
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
 
-                  {errorMessage && (
-                    <div className="flex items-center gap-3 p-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs font-semibold">
-                      <AlertCircle className="w-5 h-5 shrink-0" />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
+                    {errorMessage && (
+                      <motion.div
+                        key="error"
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mb-6 flex items-center gap-3 border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-600 dark:text-rose-400"
+                        role="alert"
+                      >
+                        <AlertCircle className="h-5 w-5 shrink-0" />
+                        {errorMessage}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {/* Name */}
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
                       <div className="space-y-2">
-                        <label htmlFor="name" className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300 block">
-                          Your Name <span className="text-indigo-400">*</span>
+                        <label
+                          htmlFor="name"
+                          className="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground"
+                        >
+                          Your Name <span className="text-[#F26A36]">*</span>
                         </label>
                         <input
                           id="name"
                           name="name"
                           type="text"
+                          autoComplete="name"
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="John Doe"
-                          className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/60 focus:bg-indigo-500/[0.02] transition-colors"
+                          className={inputClass}
                           required
                         />
                       </div>
 
-                      {/* Email */}
                       <div className="space-y-2">
-                        <label htmlFor="email" className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300 block">
-                          Email Address <span className="text-indigo-400">*</span>
+                        <label
+                          htmlFor="email"
+                          className="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground"
+                        >
+                          Email Address <span className="text-[#F26A36]">*</span>
                         </label>
                         <input
                           id="email"
                           name="email"
                           type="email"
+                          autoComplete="email"
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="john@example.com"
-                          className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/60 focus:bg-indigo-500/[0.02] transition-colors"
+                          className={inputClass}
                           required
                         />
                       </div>
                     </div>
 
-                    {/* Subject */}
                     <div className="space-y-2">
-                      <label htmlFor="subject" className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300 block">
+                      <label
+                        htmlFor="subject"
+                        className="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground"
+                      >
                         Subject / Topic
                       </label>
                       <input
@@ -275,64 +440,94 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={handleChange}
                         placeholder="Startup Incubation / Event Partnership"
-                        className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/60 focus:bg-indigo-500/[0.02] transition-colors"
+                        className={inputClass}
                       />
                     </div>
 
-                    {/* Message */}
                     <div className="space-y-2">
-                      <label htmlFor="message" className="text-xs font-bold uppercase tracking-[0.18em] text-slate-300 block">
-                        Your Message <span className="text-indigo-400">*</span>
+                      <label
+                        htmlFor="message"
+                        className="block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground"
+                      >
+                        Your Message <span className="text-[#F26A36]">*</span>
                       </label>
                       <textarea
                         id="message"
                         name="message"
-                        rows={5}
+                        rows={6}
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Tell us about your venture idea, event inquiry, or partnership opportunity..."
-                        className="w-full bg-white/[0.03] border border-white/10 rounded-2xl p-5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/60 focus:bg-indigo-500/[0.02] transition-colors resize-none"
+                        placeholder="Tell us about your idea, inquiry or collaboration opportunity..."
+                        className={`${inputClass} resize-none`}
                         required
                       />
                     </div>
 
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full border border-indigo-500/30 bg-indigo-600 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_25px_rgba(99,102,241,0.3)] transition-all duration-300 hover:bg-indigo-500 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
-                    >
-                      {isSubmitting ? (
-                        <span>Sending...</span>
-                      ) : (
-                        <>
-                          <span>Send Message</span> <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+                        Fields marked with <span className="text-[#F26A36]">*</span> are required.
+                      </p>
+
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#F26A36] px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#df5928] hover:shadow-[0_12px_30px_rgba(242,106,54,0.2)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                      >
+                        {isSubmitting ? "Sending..." : "Send Message"}
+                        {isSubmitting ? (
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        ) : (
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        )}
+                      </button>
+                    </div>
                   </form>
                 </div>
-              </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CLOSING STATEMENT */}
+      <section className="border-t border-border px-6 py-24 sm:px-10 md:px-16 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-9">
+              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.28em] text-[#F26A36]">
+                03 / YOUR NEXT CHAPTER
+              </p>
+
+              <h2 className="text-4xl font-black leading-[0.95] tracking-[-0.06em] sm:text-6xl md:text-7xl">
+                HAVE AN IDEA?
+                <br />
+                <span className="text-[#F26A36]">LET&apos;S BUILD IT.</span>
+              </h2>
+
+              <p className="mt-7 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                From your first spark of curiosity to your next big venture,
+                E-Cell SVCE is a place to learn, build, connect and launch.
+                We look forward to hearing from you.
+              </p>
+            </div>
+
+            <div className="md:col-span-3 md:flex md:justify-end">
+              <a
+                href="mailto:ecell@svce.ac.in"
+                className="group inline-flex items-center gap-3 border-b border-[#F26A36] pb-3 text-xs font-bold uppercase tracking-[0.18em] transition-colors hover:text-[#F26A36]"
+              >
+                Start a Conversation
+                <ArrowUpRight className="h-4 w-4 text-[#F26A36] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+              </a>
             </div>
           </div>
 
-          {/* ── Closing Section ────────────────────────────────────────────── */}
-          <section className="mt-28 relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-[#090a10] p-8 sm:p-12 text-center shadow-2xl">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.08),transparent_70%)]"
-            />
-            <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                CONNECT WITH US
-              </span>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
-                Whether you are a student builder, founder, mentor, or corporate partner, we welcome you to join the E-Cell SVCE ecosystem.
-              </h3>
-            </div>
-          </section>
+          <div className="mt-20 flex flex-col justify-between gap-3 border-t border-border pt-5 text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground sm:flex-row">
+            <span>E-CELL / SVCE</span>
+            <span>LEARN / BUILD / CONNECT / LAUNCH</span>
+          </div>
         </div>
-      </div>
-    </div>
-  )
+      </section>
+    </main>
+  );
 }

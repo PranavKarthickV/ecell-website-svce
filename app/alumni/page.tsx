@@ -2,9 +2,14 @@
 
 import Image from "next/image"
 import { useState, useMemo } from "react"
-import { Building2, GraduationCap, Users } from "lucide-react"
+import {
+  ArrowUpRight,
+  Building2,
+  GraduationCap,
+  Users,
+  Mail,
+} from "lucide-react"
 import { motion } from "framer-motion"
-import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground"
 
 type Alumni = {
   id: number
@@ -95,7 +100,7 @@ const alumni: Alumni[] = [
   { id: 72, name: "Kabilan K M", position: "Director", company: "ZOVI Food Industries Pvt Ltd", period: "2020", department: "" },
 ]
 
-// Explicit image overrides for known filenames in public/ALumini profile
+// Explicit image overrides for known filenames in public/alumni-profile
 const imageOverrides: Record<string, string> = {
   "B Alagu Selvan": "/alumni-profile/ALAGU-SELVAN.webp",
   "T. V. Sivakumar": "/alumni-profile/sivakumar-entrepreneur.webp",
@@ -194,17 +199,31 @@ function normalizeNameForOverride(input: string): string {
 }
 
 const normalizedOverrideMap: Record<string, string> = Object.fromEntries(
-  Object.entries(imageOverrides).map(([k, v]) => [normalizeNameForOverride(k), v])
+  Object.entries(imageOverrides).map(([key, value]) => [
+    normalizeNameForOverride(key),
+    value,
+  ])
 )
 
-function AlumniCard({ data, index }: { data: Alumni; index: number }) {
+function AlumniCard({
+  data,
+  index,
+}: {
+  data: Alumni
+  index: number
+}) {
   const baseName = data.name
   const noTitle = removeTitles(baseName)
   const tokens = noTitle.split(/\s+/).filter(Boolean)
   const first = tokens[0] || ""
   const last = tokens[tokens.length - 1] || ""
   const firstLast = [first, last].filter(Boolean).join(" ")
-  const initials = tokens.map((t) => t[0]).join("").slice(0, 2).toUpperCase()
+  const initials = tokens
+    .map((token) => token[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
+
   const folders = ["alumni-profile"]
   const names = [
     baseName,
@@ -219,281 +238,491 @@ function AlumniCard({ data, index }: { data: Alumni; index: number }) {
     baseName.replace(/\./g, ""),
     noTitle.replace(/\./g, ""),
   ]
-  const exts = ["webp", "jpg", "jpeg", "png"]
+
+  const extensions = ["webp", "jpg", "jpeg", "png"]
   const sources: string[] = []
-  
-  const overrideSrc = normalizedOverrideMap[normalizeNameForOverride(baseName)] || data.image
+
+  const overrideSrc =
+    normalizedOverrideMap[normalizeNameForOverride(baseName)] || data.image
+
   if (overrideSrc) {
     sources.push(overrideSrc)
   }
-  for (const f of folders) {
-    const encF = encodeURIComponent(f)
-    for (const n of names) {
-      for (const e of exts) {
-        sources.push(`/${encF}/${n}.${e}`)
+
+  for (const folder of folders) {
+    const encodedFolder = encodeURIComponent(folder)
+
+    for (const name of names) {
+      for (const extension of extensions) {
+        sources.push(`/${encodedFolder}/${name}.${extension}`)
       }
     }
   }
+
   sources.push("/ALumini%20profile/noprofile.webp")
 
   const [idx, setIdx] = useState(0)
-  const [resolvedSrc, setResolvedSrc] = useState<string | null>(null)
   const src = sources[idx]
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
+    <motion.article
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: (index % 8) * 0.05 }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#090a10] p-6 shadow-2xl transition-all duration-500 hover:border-indigo-500/40 hover:-translate-y-1 text-center items-center"
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.5,
+        delay: (index % 4) * 0.055,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-[var(--color-orange)]/50 hover:shadow-xl"
     >
-      <div className="flex flex-col items-center text-center w-full">
-        {/* Avatar Presentation */}
-        <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full overflow-hidden bg-indigo-500/10 border-2 border-indigo-500/30 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:border-indigo-400 transition-all duration-300 shadow-xl shrink-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10" />
-          {idx < sources.length ? (
-            <Image
-              src={src}
-              alt={data.name}
-              width={128}
-              height={128}
-              className="h-full w-full object-cover relative z-10"
-              onError={() => setIdx((i) => i + 1)}
-              onLoadingComplete={() => !resolvedSrc && setResolvedSrc(src)}
-              priority={false}
-            />
-          ) : (
-            <span className="text-2xl font-black text-indigo-300 relative z-10">
-              {initials}
-            </span>
-          )}
-        </div>
+      {/* Card accent */}
+      <div className="absolute left-0 top-0 h-1 w-0 bg-[var(--color-orange)] transition-all duration-500 group-hover:w-full" />
 
-        {/* Member Info */}
-        <h3 className="font-black text-lg sm:text-xl text-white mb-1 group-hover:text-indigo-300 transition-colors duration-300">
-          {data.name}
-        </h3>
-        
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-400 mb-1">
-          {data.position}
-        </p>
-
-        {data.company && (
-          <p className="text-sm font-semibold text-slate-300 mb-3">
-            {data.company}
-          </p>
-        )}
-
-        {/* Startup Metrics / Brief if present */}
-        {(data.companyStarted || data.employees || data.turnover) && (
-          <div className="space-y-1.5 text-xs text-slate-400 mb-3 bg-white/[0.03] p-3 rounded-2xl border border-white/5 w-full text-left">
-            {data.companyStarted && (
-              <p className="flex justify-between">
-                <span className="font-semibold text-slate-300">Started:</span> <span>{data.companyStarted}</span>
-              </p>
-            )}
-            {data.employees && (
-              <p className="flex justify-between">
-                <span className="font-semibold text-slate-300">Team:</span> <span>{data.employees}</span>
-              </p>
-            )}
-            {data.turnover && (
-              <p className="flex justify-between">
-                <span className="font-semibold text-slate-300">Turnover:</span> <span>{data.turnover}</span>
-              </p>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        {/* Portrait */}
+        <div className="relative mx-auto mb-5 h-28 w-28 overflow-hidden rounded-full border border-border bg-muted shadow-sm transition-all duration-500 group-hover:border-[var(--color-orange)]/60 sm:h-32 sm:w-32">
+          <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-orange)]/10">
+            {idx < sources.length ? (
+              <Image
+                src={src}
+                alt={data.name}
+                width={128}
+                height={128}
+                className="relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                onError={() => setIdx((current) => current + 1)}
+                priority={false}
+              />
+            ) : (
+              <span className="text-3xl font-bold tracking-tight text-[var(--color-orange)]">
+                {initials}
+              </span>
             )}
           </div>
-        )}
+        </div>
 
-        {data.companyBrief && (
-          <p className="text-xs text-slate-400 mb-4 leading-relaxed font-normal text-left bg-white/[0.02] p-3.5 rounded-2xl border border-white/5">
-            {data.companyBrief}
+        {/* Identity */}
+        <div className="flex flex-1 flex-col text-center">
+          <h3 className="text-lg font-bold leading-snug tracking-tight text-card-foreground transition-colors duration-300 group-hover:text-[var(--color-orange)] sm:text-xl">
+            {data.name}
+          </h3>
+
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.19em] text-[var(--color-orange)]">
+            {data.position}
           </p>
-        )}
+
+          {data.company && (
+            <p className="mt-2 text-sm font-medium leading-relaxed text-muted-foreground">
+              {data.company}
+            </p>
+          )}
+
+          {/* Company information */}
+          {(data.companyStarted || data.employees || data.turnover) && (
+            <div className="mt-5 space-y-2 rounded-xl border border-border bg-muted/50 p-3 text-left">
+              {data.companyStarted && (
+                <div className="flex items-start justify-between gap-3 text-xs">
+                  <span className="shrink-0 font-semibold text-card-foreground">
+                    Founded
+                  </span>
+                  <span className="text-right text-muted-foreground">
+                    {data.companyStarted}
+                  </span>
+                </div>
+              )}
+
+              {data.employees && (
+                <div className="flex items-start justify-between gap-3 text-xs">
+                  <span className="shrink-0 font-semibold text-card-foreground">
+                    Team
+                  </span>
+                  <span className="text-right text-muted-foreground">
+                    {data.employees}
+                  </span>
+                </div>
+              )}
+
+              {data.turnover && (
+                <div className="flex items-start justify-between gap-3 text-xs">
+                  <span className="shrink-0 font-semibold text-card-foreground">
+                    Turnover
+                  </span>
+                  <span className="text-right text-muted-foreground">
+                    {data.turnover}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {data.companyBrief && (
+            <p className="mt-4 text-left text-xs leading-relaxed text-muted-foreground">
+              {data.companyBrief}
+            </p>
+          )}
+        </div>
       </div>
 
-      {/* Footer Batch & Dept */}
+      {/* Batch and department */}
       {(data.period || data.department) && (
-        <div className="w-full pt-3 border-t border-white/5 flex justify-center">
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-1 rounded-full">
-            {[data.period, data.department].filter(Boolean).join(" • ")}
-          </span>
+        <div className="border-t border-border px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] font-bold uppercase tracking-[0.13em] text-muted-foreground">
+            {data.period && <span>{data.period}</span>}
+            {data.period && data.department && (
+              <span className="text-[var(--color-orange)]">/</span>
+            )}
+            {data.department && (
+              <span className="text-[var(--color-orange)]">
+                {data.department}
+              </span>
+            )}
+          </div>
         </div>
       )}
-    </motion.div>
+    </motion.article>
+  )
+}
+
+function SectionEyebrow({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <div className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--color-orange)]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-orange)]" />
+      {children}
+    </div>
   )
 }
 
 export default function AlumniPage() {
-  // Group alumni by department
   const groupedAlumni = useMemo(() => {
     const groups: Record<string, Alumni[]> = {}
-    
-    alumni.forEach(alumnus => {
-      const dept = alumnus.department?.trim() || "Other"
-      if (!groups[dept]) {
-        groups[dept] = []
+
+    alumni.forEach((alumnus) => {
+      const department = alumnus.department?.trim() || "Other"
+
+      if (!groups[department]) {
+        groups[department] = []
       }
-      groups[dept].push(alumnus)
+
+      groups[department].push(alumnus)
     })
-    
+
     const sortedGroups = Object.keys(groups).sort()
     const result: Record<string, Alumni[]> = {}
-    
-    sortedGroups.forEach(dept => {
-      result[dept] = groups[dept]
+
+    sortedGroups.forEach((department) => {
+      result[department] = groups[department]
     })
-    
+
     return result
   }, [])
 
   const totalDepartments = Object.keys(groupedAlumni).length
 
   return (
-    <div className="page-container relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 font-sans">
-      {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <motion.section
-        className="relative min-h-[380px] overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-12 border-b border-white/10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Background Visual Layer */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-full h-full">
-          <ParticleDriftBackground opacity={0.35} speed={0.35} density={0.6} size={0.9} />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]"
-          />
-        </div>
+    <main className="page-container relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      {/* =========================================================
+          HERO
+      ========================================================= */}
+      <section className="relative flex min-h-[620px] items-center overflow-hidden border-b border-border px-6 pb-20 pt-36 sm:px-10 md:min-h-[700px] md:px-16 md:pt-40">
+        {/* Background */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-grid opacity-50"
+        />
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <p className="mb-4 inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400 border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 rounded-full">
-            ALUMNI / E-CELL SVCE
-          </p>
-          <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white">
-            Alumni Entrepreneurs
-          </h1>
-          <motion.p
-            className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-400 font-normal"
-            initial={{ opacity: 0, y: 15 }}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-32 top-10 h-[480px] w-[480px] rounded-full bg-[var(--color-orange)]/10 blur-[130px]"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-5xl"
           >
-            Discover the remarkable journeys of our alumni who have built successful ventures and made their mark in the global entrepreneurial ecosystem.
-          </motion.p>
+            <SectionEyebrow>
+              E-CELL SVCE / ALUMNI NETWORK
+            </SectionEyebrow>
 
-          {/* Metrics Pills */}
-          <div className="mt-10 flex flex-wrap justify-center items-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-2.5 bg-[#090a10] border border-white/10 px-4 py-2 rounded-full text-xs font-bold text-slate-300">
-              <Users className="w-4 h-4 text-indigo-400" />
-              <span>{alumni.length}+ Alumni Founders</span>
-            </div>
-            <div className="flex items-center gap-2.5 bg-[#090a10] border border-white/10 px-4 py-2 rounded-full text-xs font-bold text-slate-300">
-              <Building2 className="w-4 h-4 text-indigo-400" />
-              <span>Global Ventures</span>
-            </div>
-            <div className="flex items-center gap-2.5 bg-[#090a10] border border-white/10 px-4 py-2 rounded-full text-xs font-bold text-slate-300">
-              <GraduationCap className="w-4 h-4 text-indigo-400" />
-              <span>{totalDepartments} Departments</span>
-            </div>
-          </div>
-        </div>
-      </motion.section>
+            <h1 className="display-heading max-w-5xl text-[clamp(3.5rem,10vw,8.5rem)] font-black leading-[0.88] tracking-[-0.075em] text-foreground">
+              BUILT
+              <br />
+              TO <span className="text-[var(--color-orange)]">LEAD.</span>
+            </h1>
 
-      {/* ── Network Statement Section ─────────────────────────────────────── */}
-      <section className="px-6 py-20 md:px-12 border-b border-white/10">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                01 / ALUMNI NETWORK
+            <div className="mt-9 grid gap-8 md:grid-cols-12 md:items-end">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="body-lg max-w-2xl text-muted-foreground md:col-span-7"
+              >
+                Meet the entrepreneurs, founders, and industry leaders who
+                began their journeys at SVCE and continue to shape businesses,
+                industries, and communities.
+              </motion.p>
+
+              <div className="flex flex-wrap items-center gap-3 md:col-span-5 md:justify-end">
+                <a
+                  href="#alumni-directory"
+                  className="inline-flex items-center gap-3 rounded-full bg-[var(--color-orange)] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[var(--color-orange)]/20"
+                >
+                  Explore Alumni
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="mailto:ecell@svce.ac.in"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-foreground transition-colors hover:border-[var(--color-orange)] hover:text-[var(--color-orange)]"
+                >
+                  Get in touch
+                </a>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
-                30+ Years of Entrepreneurial Leadership
-              </h2>
             </div>
-            <div className="lg:col-span-7">
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-                From early computing pioneers to healthcare founders, digital transformation leaders, and industrial innovators — SVCE alumni have founded and scaled ventures across India and globally.
+          </motion.div>
+
+          {/* Hero bottom stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="mt-20 grid grid-cols-2 border-y border-border sm:grid-cols-3"
+          >
+            <div className="border-r border-border py-6 pr-4 sm:py-8">
+              <p className="text-4xl font-black tracking-tight text-foreground sm:text-5xl">
+                {alumni.length}
+                <span className="text-[var(--color-orange)]">+</span>
+              </p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Alumni profiles
               </p>
             </div>
+
+            <div className="border-border py-6 pl-5 sm:border-r sm:px-8 sm:py-8">
+              <p className="text-4xl font-black tracking-tight text-foreground sm:text-5xl">
+                {totalDepartments}
+                <span className="text-[var(--color-orange)]">+</span>
+              </p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Departments
+              </p>
+            </div>
+
+            <div className="col-span-2 border-t border-border py-6 sm:col-span-1 sm:border-0 sm:py-8 sm:pl-8">
+              <p className="text-4xl font-black tracking-tight text-foreground sm:text-5xl">
+                30<span className="text-[var(--color-orange)]">+</span>
+              </p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Years of legacy
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="pointer-events-none absolute bottom-8 right-8 hidden select-none text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground/50 md:block">
+          SVCE / ENTREPRENEURSHIP / 01
+        </div>
+      </section>
+
+      {/* =========================================================
+          NETWORK STATEMENT
+      ========================================================= */}
+      <section className="relative overflow-hidden border-b border-border px-6 py-24 sm:px-10 md:px-16 md:py-32">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[var(--color-orange)]/[0.06] blur-[110px]"
+        />
+
+        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-6"
+          >
+            <SectionEyebrow>
+              01 / A CONTINUING LEGACY
+            </SectionEyebrow>
+
+            <h2 className="heading-xl max-w-2xl font-black leading-[1.05] tracking-tight text-foreground">
+              From campus beginnings to
+              <span className="text-[var(--color-orange)]">
+                {" "}industry impact.
+              </span>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.12 }}
+            className="lg:col-span-5 lg:col-start-8"
+          >
+            <p className="body-lg leading-relaxed text-muted-foreground">
+              From early computing pioneers to healthcare founders, digital
+              transformation leaders, and industrial innovators, SVCE alumni
+              have carried their ideas into diverse sectors.
+            </p>
+
+            <p className="mt-5 body-copy leading-relaxed text-muted-foreground">
+              Their journeys represent the ambition, initiative, and
+              entrepreneurial spirit that continue to inspire the next
+              generation of student builders.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          DIRECTORY
+      ========================================================= */}
+      <section
+        id="alumni-directory"
+        className="scroll-mt-24 px-6 py-24 sm:px-10 md:px-16 md:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* Directory heading */}
+          <div className="mb-16 flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <SectionEyebrow>
+                02 / THE PEOPLE BEHIND THE JOURNEY
+              </SectionEyebrow>
+
+              <h2 className="heading-xl max-w-3xl font-black leading-tight tracking-tight text-foreground">
+                The alumni
+                <br />
+                <span className="text-[var(--color-orange)]">
+                  directory.
+                </span>
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+              <Users className="h-4 w-4 text-[var(--color-orange)]" />
+              {alumni.length} Profiles
+            </div>
+          </div>
+
+          {/* Department groups */}
+          <div className="space-y-24">
+            {Object.entries(groupedAlumni).map(
+              ([department, departmentAlumni], deptIndex) => (
+                <section key={department}>
+                  {/* Department heading */}
+                  <div className="mb-8 flex items-center gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-orange)]/10 text-[var(--color-orange)]">
+                      <GraduationCap className="h-5 w-5" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                        Department
+                      </p>
+                      <h3 className="mt-1 text-xl font-black uppercase tracking-tight text-foreground sm:text-2xl">
+                        {department}
+                      </h3>
+                    </div>
+
+                    <div className="h-px flex-1 bg-border" />
+
+                    <span className="shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                      {String(departmentAlumni.length).padStart(2, "0")}{" "}
+                      <span className="hidden sm:inline">ALUMNI</span>
+                    </span>
+                  </div>
+
+                  {/* Alumni cards */}
+                  <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {departmentAlumni.map((alumnus, index) => (
+                      <AlumniCard
+                        key={alumnus.id}
+                        data={{
+                          ...alumnus,
+                          image:
+                            imageOverrides[alumnus.name] || alumnus.image,
+                        }}
+                        index={deptIndex * 100 + index}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )
+            )}
           </div>
         </div>
       </section>
 
-      {/* ── Alumni Directory Section ──────────────────────────────────────── */}
-      <div className="px-6 py-24 md:px-12">
-        <div className="mx-auto max-w-7xl space-y-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                02 / ALUMNI DIRECTORY
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                Founders Directory by Department
-              </h2>
+      {/* =========================================================
+          CLOSING CTA
+      ========================================================= */}
+      <section className="px-6 pb-24 sm:px-10 md:px-16 md:pb-32">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#171717] px-7 py-16 text-white sm:px-12 md:px-20 md:py-24"
+        >
+          {/* CTA background details */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border border-white/10"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-8 -top-16 h-[280px] w-[280px] rounded-full border border-white/10"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[var(--color-orange)]/20 blur-[100px]"
+          />
+
+          <div className="relative z-10 max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-orange)]" />
+              E-CELL SVCE / ALUMNI
             </div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-              {alumni.length} Alumni Profiles
-            </span>
+
+            <h2 className="text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl md:text-7xl">
+              YOUR JOURNEY
+              <br />
+              CAN INSPIRE
+              <br />
+              <span className="text-[var(--color-orange)]">
+                THE NEXT.
+              </span>
+            </h2>
+
+            <p className="mt-7 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
+              Are you an SVCE alumnus building something meaningful? Connect
+              with E-Cell SVCE to mentor student builders, share your venture
+              story, and contribute to the next generation of entrepreneurs.
+            </p>
+
+            <a
+              href="mailto:ecell@svce.ac.in"
+              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[var(--color-orange)] px-7 py-4 text-xs font-bold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff7b49] hover:shadow-xl hover:shadow-[var(--color-orange)]/20"
+            >
+              <Mail className="h-4 w-4" />
+              Connect with E-Cell
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
 
-          {/* Department Groups */}
-          {Object.entries(groupedAlumni).map(([department, departmentAlumni], deptIndex) => (
-            <section key={department} className="space-y-8">
-              <div className="flex items-center gap-4">
-                <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
-                  {department}
-                </h3>
-                <div className="h-px flex-grow bg-white/10" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full">
-                  {departmentAlumni.length} {departmentAlumni.length === 1 ? "Alumnus" : "Alumni"}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
-                {departmentAlumni.map((alumnus, index) => (
-                  <AlumniCard
-                    key={alumnus.id}
-                    data={{ ...alumnus, image: imageOverrides[alumnus.name] || alumnus.image }}
-                    index={deptIndex * 100 + index}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
-
-          {/* ── Closing Callout Section ───────────────────────────────────── */}
-          <section className="mt-28 relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-[#090a10] p-8 sm:p-12 md:p-16 text-center shadow-2xl">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_70%)]"
-            />
-            <div className="relative z-10 mx-auto max-w-3xl">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.25em] text-indigo-300">
-                SVCE ALUMNI NETWORK
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                Are you an SVCE Alumni Founder?
-              </h2>
-              <p className="mx-auto mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-                Connect with the E-Cell SVCE ecosystem to mentor student builders, share your venture story, or engage with our incubation initiatives.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <a
-                  href="mailto:ecell@svce.ac.in"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-indigo-500/30 bg-indigo-600 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_25px_rgba(99,102,241,0.3)] transition-all duration-300 hover:bg-indigo-500 hover:scale-[1.02]"
-                >
-                  Connect With E-Cell <GraduationCap className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
+          <div className="relative z-10 mt-16 flex items-center justify-between border-t border-white/15 pt-6 text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 sm:text-[10px]">
+            <span>SVCE ENTREPRENEURSHIP CELL</span>
+            <span>IDEAS INTO IMPACT.</span>
+          </div>
+        </motion.div>
+      </section>
+    </main>
   )
 }

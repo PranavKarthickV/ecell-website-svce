@@ -1,16 +1,123 @@
-"use client"
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Calendar, ChevronRight, Sparkles, X } from "lucide-react"
-import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground"
+"use client";
 
-// Image modal with zoom & fade animation
-function ImageModal({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  CalendarDays,
+  ChevronDown,
+  ArrowUpRight,
+  X,
+  Images,
+} from "lucide-react";
+import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground";
+
+type BlogPost = {
+  date: Date;
+  dateString: string;
+  month: string;
+  year: number;
+  image: string;
+  content: string;
+};
+
+const numStageOne = 50;
+const numStageTwo = 205;
+const totalImages = numStageOne + numStageTwo;
+
+const monthsOrder = [
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+  "January",
+];
+
+function generateBlogPosts(): BlogPost[] {
+  const startDate = new Date(2025, 3, 6);
+  const endDate = new Date(2026, 0, 13);
+
+  const totalDays =
+    Math.ceil(
+      (endDate.getTime() - startDate.getTime()) /
+        (1000 * 60 * 60 * 24),
+    ) + 1;
+
+  const blogPosts: BlogPost[] = [];
+  let imageIndex = 0;
+
+  for (let i = 0; i < totalDays; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+
+    if (date > endDate) break;
+
+    const month = date.toLocaleString("en-US", {
+      month: "long",
+    });
+
+    const day = date.getDate();
+    const year = date.getFullYear();
+
+    const image =
+      imageIndex < numStageOne
+        ? `/stage one/${imageIndex + 1}.png`
+        : `/stage two/${imageIndex - numStageOne + 1}.png`;
+
+    blogPosts.push({
+      date,
+      dateString: `${month} ${day}, ${year}`,
+      month,
+      year,
+      image,
+      content: `Official daily blog update & venture insight for SVCE E-Cell community archive - ${month} ${day}, ${year}.`,
+    });
+
+    imageIndex = (imageIndex + 1) % totalImages;
+  }
+
+  return blogPosts;
+}
+
+function groupPostsByMonth(posts: BlogPost[]) {
+  const grouped: Record<string, BlogPost[]> = {};
+
+  monthsOrder.forEach((month) => {
+    grouped[month] = posts.filter(
+      (post) => post.month === month,
+    );
+  });
+
+  return grouped;
+}
+
+function ImageModal({
+  src,
+  alt,
+  onClose,
+}: {
+  src: string;
+  alt: string;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -19,288 +126,404 @@ function ImageModal({ src, alt, onClose }: { src: string; alt: string; onClose: 
         <motion.img
           src={src}
           alt={alt}
-          className="max-h-[90vh] max-w-[90vw] rounded-2xl shadow-2xl border border-white/20 object-contain"
-          initial={{ scale: 0.85, opacity: 0 }}
+          className="max-h-[88vh] max-w-[92vw] object-contain"
+          initial={{ scale: 0.94, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.85, opacity: 0 }}
+          exit={{ scale: 0.94, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          onClick={(e) => e.stopPropagation()}
+          onClick={(event) => event.stopPropagation()}
         />
+
         <button
           type="button"
-          className="absolute top-6 right-6 text-white bg-white/10 border border-white/20 rounded-full p-2.5 hover:bg-white/20 transition-colors"
           onClick={onClose}
           aria-label="Close image"
+          className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center border border-white/20 bg-white/10 text-white transition-colors hover:bg-[#F26A36]"
         >
-          <X className="h-6 w-6" />
+          <X className="h-5 w-5" />
         </button>
       </motion.div>
     </AnimatePresence>
-  )
-}
-
-// BLOG CONTENT GENERATOR - Bound from April 6, 2025 to January 13, 2026 (Academic Year 2025-2026)
-const numStageOne = 50
-const numStageTwo = 205
-const totalImages = numStageOne + numStageTwo
-const monthsOrder = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January"]
-
-function generateBlogPosts() {
-  const startDate = new Date(2025, 3, 6) // April 6, 2025
-  const endDate = new Date(2026, 0, 13) // January 13, 2026
-  
-  const totalDays = Math.max(1, Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1)
-  const blogPosts: any[] = []
-  let imageIndex = 0
-  
-  for (let i = 0; i < totalDays; i++) {
-    const date = new Date(startDate.getTime())
-    date.setDate(startDate.getDate() + i)
-    
-    if (date > endDate) break
-
-    const month = date.toLocaleString("en-US", { month: "long" })
-    const day = date.getDate()
-    const year = date.getFullYear()
-    
-    if (year === 2026 && month === "January" && day > 13) continue
-    if (year === 2026 && (month === "February" || month === "March")) continue
-
-    const imagePath = (imageIndex < totalImages)
-      ? (imageIndex < numStageOne 
-          ? `/stage one/${imageIndex + 1}.png` 
-          : `/stage two/${imageIndex - numStageOne + 1}.png`)
-      : `/stage one/1.png`
-
-    blogPosts.push({
-      date,
-      dateString: `${month} ${day}, ${year}`,
-      month,
-      year,
-      image: imagePath,
-      content: `Official daily blog update & venture insight for SVCE E-Cell community archive - ${month} ${day}, ${year}.`,
-    })
-    
-    imageIndex = (imageIndex + 1) % totalImages
-  }
-  return blogPosts
-}
-
-function groupPostsByMonth(blogPosts: any[]) {
-  const postsByMonth: Record<string, any[]> = {}
-  monthsOrder.forEach((month) => {
-    postsByMonth[month] = blogPosts.filter((post) => post.month === month)
-  })
-  return postsByMonth
+  );
 }
 
 export default function BlogPage() {
-  const [openMonth, setOpenMonth] = useState<string | null>(null)
-  const [selectedDay, setSelectedDay] = useState<{ month: string; idx: number } | null>(null)
-  const [modalImg, setModalImg] = useState<{ src: string; alt: string } | null>(null)
-  const [postsByMonth, setPostsByMonth] = useState<Record<string, any[]> | null>(null)
-  const [blogPosts, setBlogPosts] = useState<any[] | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [openMonth, setOpenMonth] = useState<string | null>("April");
+  const [selectedDay, setSelectedDay] = useState<{
+    month: string;
+    idx: number;
+  } | null>(null);
+
+  const [modalImg, setModalImg] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+
+  const [postsByMonth, setPostsByMonth] =
+    useState<Record<string, BlogPost[]> | null>(null);
+
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const posts = generateBlogPosts()
-    setBlogPosts(posts)
-    const grouped = groupPostsByMonth(posts)
-    setPostsByMonth(grouped)
-    setOpenMonth(monthsOrder[0])
-    setLoading(false)
-  }, [])
+    const posts = generateBlogPosts();
 
-  if (loading || !postsByMonth || !blogPosts) {
+    setBlogPosts(posts);
+    setPostsByMonth(groupPostsByMonth(posts));
+    setLoading(false);
+  }, []);
+
+  const activePost =
+    selectedDay && postsByMonth
+      ? postsByMonth[selectedDay.month]?.[selectedDay.idx]
+      : null;
+
+  const activePostNumber = activePost
+    ? blogPosts.findIndex(
+        (post) => post.dateString === activePost.dateString,
+      ) + 1
+    : 0;
+
+  if (loading || !postsByMonth) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505]">
-        <div className="text-sm font-bold uppercase tracking-[0.25em] text-indigo-400 animate-pulse">
-          Loading Blog Archive...
-        </div>
-      </div>
-    )
+      <main className="flex min-h-screen items-center justify-center bg-background text-foreground">
+        <p className="animate-pulse text-xs font-bold uppercase tracking-[0.25em] text-[#F26A36]">
+          Loading the archive...
+        </p>
+      </main>
+    );
   }
 
   return (
-    <div className="page-container relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 font-sans">
-      {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <motion.section
-        className="relative min-h-[380px] overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-12 border-b border-white/10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Background Visual Layer */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-full h-full">
-          <ParticleDriftBackground opacity={0.35} speed={0.35} density={0.6} size={0.9} />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]"
+    <main className="page-container min-h-screen overflow-x-hidden bg-background text-foreground">
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-border px-6 pb-20 pt-36 sm:px-10 sm:pt-44 md:px-16 lg:px-20">
+        <div className="pointer-events-none absolute inset-0 opacity-40">
+          <ParticleDriftBackground
+            opacity={0.3}
+            speed={0.3}
+            density={0.45}
+            size={0.8}
           />
         </div>
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <p className="mb-4 inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400 border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 rounded-full">
-            BLOG / E-CELL SVCE
-          </p>
-          <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white">
-            Ideas, Insights &amp; Stories
-          </h1>
-          <motion.p
-            className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-400 font-normal"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            Daily logs, milestone updates, and venture stories across Academic Year 2025–2026.
-          </motion.p>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-8 top-24 select-none font-heading text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.035] sm:text-[26rem]"
+        >
+          25
         </div>
-      </motion.section>
 
-      {/* ── Blog Archive Directory ────────────────────────────────────────── */}
-      <div className="px-6 py-24 md:px-12">
-        <div className="mx-auto max-w-5xl">
-          {/* Main Card Container */}
-          <div className="rounded-3xl border border-white/10 bg-[#090a10] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-            {/* Ambient Lighting */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.06),transparent_60%)]"
-            />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="relative z-10 mx-auto max-w-[1440px]"
+        >
+          <div className="mb-12 flex flex-wrap items-center gap-3">
+            <span className="h-2 w-2 bg-[#F26A36]" />
 
-            <div className="relative z-10 border-b border-white/10 pb-8 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-400">
-                  <Calendar className="h-4 w-4" /> Academic Year 2025–2026
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                  Knowledge &amp; Venture Archive
-                </h2>
-                <p className="text-xs text-slate-400 mt-1">April 2025 to January 13, 2026</p>
-              </div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#F26A36]">
+              E-CELL SVCE / JOURNAL
+            </p>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-indigo-300 w-fit">
-                <Sparkles className="h-3.5 w-3.5" /> {blogPosts.length} Entries Logged
+            <span className="h-px w-10 bg-border" />
+
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Academic Year 2025–26
+            </p>
+          </div>
+
+          <h1 className="max-w-6xl font-heading text-[clamp(3.6rem,10vw,9.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.075em]">
+            IDEAS.
+            <br />
+            INSIGHTS.
+            <br />
+            <span className="text-[#F26A36]">STORIES.</span>
+          </h1>
+
+          <div className="mt-14 flex flex-col justify-between gap-8 border-t border-border pt-7 md:flex-row md:items-end">
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+              A collection of daily logs, milestones, and venture
+              stories from the E-Cell SVCE community. Documenting
+              the ideas, people, and experiences that move us forward.
+            </p>
+
+            <div className="flex items-center gap-4">
+              <span className="font-heading text-5xl font-bold tracking-tighter">
+                {String(blogPosts.length).padStart(3, "0")}
+              </span>
+              <span className="max-w-[100px] text-[9px] font-bold uppercase leading-relaxed tracking-[0.16em] text-muted-foreground">
+                Archive entries
+                <br />
+                documented
               </span>
             </div>
+          </div>
+        </motion.div>
+      </section>
 
-            {/* Months Accordion */}
-            <div className="relative z-10 space-y-4">
-              {monthsOrder.map(
-                (month) =>
-                  postsByMonth[month]?.length > 0 && (
-                    <div key={month} className="border-b border-white/5 pb-4 last:border-0">
+      {/* ARCHIVE */}
+      <section className="px-6 py-20 sm:px-10 md:px-16 md:py-28 lg:px-20">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-border pb-8 md:flex-row md:items-end">
+            <div>
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#F26A36]">
+                THE ARCHIVE / 01
+              </p>
+
+              <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">
+                Explore the journal.
+              </h2>
+
+              <p className="mt-3 text-sm text-muted-foreground">
+                April 6, 2025 — January 13, 2026
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <CalendarDays className="h-4 w-4 text-[#F26A36]" />
+              10 months of stories
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+            {/* MONTH DIRECTORY */}
+            <aside className="min-w-0">
+              <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Browse by month
+                </p>
+
+                <span className="text-[10px] tabular-nums text-muted-foreground">
+                  01 — 10
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                {monthsOrder.map((month, index) => {
+                  const posts = postsByMonth[month] ?? [];
+
+                  if (!posts.length) return null;
+
+                  const isOpen = openMonth === month;
+
+                  return (
+                    <div
+                      key={month}
+                      className="border-b border-border"
+                    >
                       <button
                         type="button"
-                        className={`w-full text-left text-lg sm:text-2xl font-black uppercase tracking-tight px-5 py-4 transition-all duration-300 rounded-2xl flex items-center justify-between ${
-                          openMonth === month
-                            ? "text-indigo-300 bg-indigo-500/10 border border-indigo-500/30"
-                            : "text-slate-400 hover:text-white hover:bg-white/[0.03]"
+                        onClick={() => {
+                          setOpenMonth(isOpen ? null : month);
+                          setSelectedDay(null);
+                        }}
+                        aria-expanded={isOpen}
+                        className={`group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors ${
+                          isOpen
+                            ? "text-[#F26A36]"
+                            : "text-foreground hover:text-[#F26A36]"
                         }`}
-                        onClick={() => setOpenMonth(openMonth === month ? null : month)}
                       >
-                        <span className="flex items-center gap-3">
-                          {month} {month === "January" ? "2026" : "2025"}
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-black/40 px-3 py-1 rounded-full border border-white/10">
-                            {postsByMonth[month].length} posts
+                        <span className="flex items-center gap-5">
+                          <span className="text-[10px] font-bold tabular-nums text-muted-foreground">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+
+                          <span className="font-heading text-xl font-bold uppercase tracking-tight sm:text-2xl">
+                            {month}{" "}
+                            {month === "January" ? "2026" : "2025"}
                           </span>
                         </span>
-                        <ChevronRight
-                          className={`w-5 h-5 transition-transform duration-300 ${
-                            openMonth === month ? "rotate-90 text-indigo-400" : "text-slate-500"
-                          }`}
-                        />
+
+                        <span className="flex items-center gap-4">
+                          <span className="text-[10px] font-semibold tabular-nums text-muted-foreground">
+                            {String(posts.length).padStart(2, "0")} POSTS
+                          </span>
+
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-300 ${
+                              isOpen ? "rotate-180 text-[#F26A36]" : ""
+                            }`}
+                          />
+                        </span>
                       </button>
 
                       <AnimatePresence initial={false}>
-                        {openMonth === month && (
+                        {isOpen && (
                           <motion.div
-                            key="content"
+                            key="month-content"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.4, ease: "easeInOut" }}
+                            transition={{ duration: 0.3 }}
                             className="overflow-hidden"
                           >
-                            {/* Day Selection Grid */}
-                            <div className="flex flex-wrap gap-2.5 py-6 px-2">
-                              {postsByMonth[month]?.map((post, idx) => (
-                                <button
-                                  key={post.dateString}
-                                  type="button"
-                                  className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center border transition-all duration-300 ${
-                                    selectedDay?.month === month && selectedDay?.idx === idx
-                                      ? "bg-indigo-600 text-white border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.4)] scale-105"
-                                      : "bg-white/[0.03] text-slate-400 border-white/10 hover:bg-white/[0.08] hover:text-white"
-                                  }`}
-                                  onClick={() => setSelectedDay({ month, idx })}
-                                >
-                                  {post.date.getDate()}
-                                </button>
-                              ))}
-                            </div>
+                            <div className="grid grid-cols-7 gap-2 pb-6 pt-2 sm:grid-cols-7">
+                              {posts.map((post, idx) => {
+                                const isSelected =
+                                  selectedDay?.month === month &&
+                                  selectedDay?.idx === idx;
 
-                            {/* Active Day Post Card */}
-                            <AnimatePresence mode="wait">
-                              {selectedDay?.month === month && postsByMonth[month][selectedDay.idx] && (
-                                <motion.div
-                                  key={postsByMonth[month][selectedDay.idx].dateString}
-                                  className="bg-[#050505] border border-indigo-500/30 rounded-3xl p-6 sm:p-8 mt-2 shadow-2xl"
-                                  initial={{ opacity: 0, y: 15 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  exit={{ opacity: 0, y: 15 }}
-                                  transition={{ duration: 0.3 }}
-                                >
-                                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
-                                    <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                                      {postsByMonth[month][selectedDay.idx].dateString}
-                                    </h3>
-                                    <span className="text-indigo-300 font-bold text-xs uppercase tracking-widest px-4 py-1.5 bg-indigo-500/10 rounded-full border border-indigo-500/20 w-fit">
-                                      Day Streak: #{blogPosts.findIndex((p) => p.dateString === postsByMonth[month][selectedDay.idx].dateString) + 1}
-                                    </span>
-                                  </div>
-
-                                  {/* Article Image Viewport */}
-                                  <div
-                                    className="w-full aspect-video bg-[#0d1117] rounded-2xl flex items-center justify-center mb-6 overflow-hidden cursor-zoom-in border border-white/10 group relative"
+                                return (
+                                  <button
+                                    key={post.dateString}
+                                    type="button"
+                                    aria-label={`View ${post.dateString}`}
+                                    aria-pressed={isSelected}
                                     onClick={() =>
-                                      setModalImg({
-                                        src: postsByMonth[month][selectedDay.idx].image,
-                                        alt: `Blog ${postsByMonth[month][selectedDay.idx].dateString}`,
-                                      })
+                                      setSelectedDay({ month, idx })
                                     }
+                                    className={`flex aspect-square items-center justify-center border text-xs font-bold tabular-nums transition-all ${
+                                      isSelected
+                                        ? "border-[#F26A36] bg-[#F26A36] text-white"
+                                        : "border-border bg-muted/30 text-muted-foreground hover:border-[#F26A36] hover:text-[#F26A36]"
+                                    }`}
                                   >
-                                    <img
-                                      src={postsByMonth[month][selectedDay.idx].image}
-                                      alt={`Blog ${postsByMonth[month][selectedDay.idx].dateString}`}
-                                      className="object-contain h-full w-full group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs font-bold uppercase tracking-widest text-white backdrop-blur-[2px]">
-                                      Click to view full size
-                                    </div>
-                                  </div>
-
-                                  <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-                                    {postsByMonth[month][selectedDay.idx].content}
-                                  </p>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                                    {post.date.getDate()}
+                                  </button>
+                                );
+                              })}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
                     </div>
-                  )
-              )}
-            </div>
+                  );
+                })}
+              </div>
+            </aside>
+
+            {/* SELECTED ARTICLE */}
+            <section className="min-w-0">
+              <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Selected entry
+                </p>
+
+                <Images className="h-4 w-4 text-[#F26A36]" />
+              </div>
+
+              <AnimatePresence mode="wait">
+                {activePost ? (
+                  <motion.article
+                    key={activePost.dateString}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                      <div>
+                        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F26A36]">
+                          {activePost.month} {activePost.year}
+                        </p>
+
+                        <h3 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+                          {activePost.date.getDate()}
+                          <span className="ml-2 text-muted-foreground">
+                            /{" "}
+                            {activePost.date.toLocaleString("en-US", {
+                              month: "short",
+                            })}
+                          </span>
+                        </h3>
+                      </div>
+
+                      <span className="border border-border px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Entry #{String(activePostNumber).padStart(3, "0")}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setModalImg({
+                          src: activePost.image,
+                          alt: `Blog ${activePost.dateString}`,
+                        })
+                      }
+                      className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-muted"
+                      aria-label={`View image for ${activePost.dateString}`}
+                    >
+                      <img
+                        src={activePost.image}
+                        alt={`Blog ${activePost.dateString}`}
+                        className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.025]"
+                      />
+
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+                          View full image
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </button>
+
+                    <div className="mt-7 border-b border-border pb-7">
+                      <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                        {activePost.content}
+                      </p>
+                    </div>
+                  </motion.article>
+                ) : (
+                  <motion.div
+                    key="empty"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex min-h-[350px] flex-col items-center justify-center border border-dashed border-border px-6 text-center"
+                  >
+                    <CalendarDays className="mb-5 h-8 w-8 text-[#F26A36]" />
+
+                    <h3 className="font-heading text-2xl font-bold">
+                      Pick a date.
+                    </h3>
+
+                    <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
+                      Select a month and day to explore the corresponding
+                      archive entry.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </section>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* CLOSING SECTION */}
+      <section className="bg-[#F26A36] px-6 py-20 text-white sm:px-10 md:px-16 md:py-28 lg:px-20">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/75">
+              EVERY IDEA HAS A STORY
+            </p>
+
+            <h2 className="font-heading text-5xl font-bold uppercase leading-[0.9] tracking-[-0.06em] sm:text-6xl md:text-8xl">
+              KEEP
+              <br />
+              BUILDING.
+              <br />
+              <span className="text-[#171717]">KEEP GROWING.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-7 text-white/85">
+            Every milestone starts somewhere. Keep exploring, learning,
+            and turning your ideas into something meaningful.
+          </p>
+        </div>
+      </section>
 
       {modalImg && (
-        <ImageModal src={modalImg.src} alt={modalImg.alt} onClose={() => setModalImg(null)} />
+        <ImageModal
+          src={modalImg.src}
+          alt={modalImg.alt}
+          onClose={() => setModalImg(null)}
+        />
       )}
-    </div>
-  )
+    </main>
+  );
 }

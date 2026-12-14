@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import AIAssistant from "@/components/AIAssistant"
-import PageTransitionLoader from "@/components/PageTransitionLoader"
+import PageTransition from "@/components/PageTransition";
 
 import "./globals.css"
 
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     images: ["/twitter-image.png"],
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
   },
   verification: {
     google: "ZgGe9C-HXqLHJExhXlQ8IS7nHLipeslwiHoQW_el9js",
@@ -104,11 +104,13 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <PageTransitionLoader />
-
           <div className="relative flex min-h-screen flex-col page-container">
             <Navbar />
-            <div className="flex-1">{children}</div>
+              <div className="flex-1">
+                <PageTransition>
+                  {children}
+                </PageTransition>
+              </div>
             <Footer />
           </div>
 

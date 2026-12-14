@@ -9,34 +9,35 @@
 
 /* LIGHT THEME */
 
+
 :root {
   color-scheme: light;
 
   /* Semantic colours */
 
-  --background: 42 31% 94%;
-  --foreground: 0 0% 9%;
+  --background: 38 22% 90%;
+  --foreground: 24 10% 12%;
 
-  --card: 42 31% 97%;
-  --card-foreground: 0 0% 9%;
+  --card: 38 20% 93%;
+  --card-foreground: 24 10% 12%;
 
-  --popover: 42 31% 97%;
-  --popover-foreground: 0 0% 9%;
+  --popover: 38 20% 93%;
+  --popover-foreground: 24 10% 12%;
 
   --primary: 18 88% 58%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 0 0% 90%;
-  --secondary-foreground: 0 0% 9%;
+  --secondary: 36 14% 85%;
+  --secondary-foreground: 24 10% 15%;
 
   --accent: 18 88% 58%;
   --accent-foreground: 0 0% 100%;
 
-  --muted: 40 12% 87%;
-  --muted-foreground: 0 0% 40%;
+  --muted: 36 13% 84%;
+  --muted-foreground: 24 7% 39%;
 
-  --border: 35 10% 82%;
-  --input: 35 10% 82%;
+  --border: 32 12% 78%;
+  --input: 32 12% 78%;
   --ring: 18 88% 58%;
 
   --destructive: 0 72% 51%;
@@ -56,21 +57,21 @@
 
   /* Semantic surfaces */
 
-  --surface-primary: #F5F2EA;
-  --surface-secondary: #FFFFFF;
-  --surface-tertiary: #EAE6DD;
+  --surface-primary: #EAE6DD;
+  --surface-secondary: #F0ECE4;
+  --surface-tertiary: #E2DDD3;
 
   --text-primary: #171717;
   --text-secondary: #77736D;
 
-  --border-color: #D8D2C7;
+  --border-color: #D0C9BD;
 
   /* Decorative elements */
 
-  --grid-dot: rgba(23, 23, 23, 0.08);
+  --grid-dot: rgba(23, 23, 23, 0.07);
   --grid-line: #171717;
 
-  --shadow: 0 12px 40px rgba(23, 23, 23, 0.08);
+  --shadow: 0 12px 40px rgba(23, 23, 23, 0.06);
 
   /* Layout tokens */
 
@@ -84,6 +85,7 @@
   --radius-card: 1.25rem;
   --radius-feature: 1.75rem;
 }
+
 
 /* DARK THEME */
 

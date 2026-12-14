@@ -254,10 +254,10 @@ const Navbar = () => {
           aria-label="E-Cell SVCE Home"
         >
           <div
-            className={`relative transition-all duration-500 ${
+            className={`relative flex shrink-0 items-center justify-center rounded-xl transition-all duration-500 ${
               scrolled
-                ? "h-8 w-8 md:h-10 md:w-10"
-                : "h-10 w-10 md:h-12 md:w-12"
+                ? "h-9 w-9 bg-foreground/[0.06] p-1.5 md:h-10 md:w-10"
+                : "h-11 w-11 bg-foreground/[0.06] p-1.5 md:h-12 md:w-12"
             }`}
           >
             <Image
@@ -266,7 +266,7 @@ const Navbar = () => {
               fill
               priority
               sizes="48px"
-              className="object-contain drop-shadow-xl"
+              className="object-contain drop-shadow-sm brightness-0 dark:brightness-100"
             />
           </div>
 

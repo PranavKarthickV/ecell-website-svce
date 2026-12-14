@@ -1,11 +1,10 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import Link from "next/link"
-import { Linkedin, Github } from "lucide-react"
-import { motion } from "framer-motion"
-import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground"
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Linkedin, Github } from "lucide-react";
+import { motion } from "framer-motion";
 
 type TeamMember = {
   id: number
@@ -465,20 +464,8 @@ const departmentalGroups = [
   "Tech Team",
 ]
 
+
 function TeamMemberCard({ member }: { member: TeamMember }) {
-  const [isFlipped, setIsFlipped] = useState(false)
-
-  const handleFlip = () => {
-    setIsFlipped((prev) => !prev)
-  }
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault()
-      handleFlip()
-    }
-  }
-
   const initials = member.name
     .split(" ")
     .map((part) => part[0])
@@ -488,176 +475,170 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
     .toUpperCase()
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="group relative w-full h-[400px] [perspective:1000px] select-none"
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45 }}
+      className="group min-w-0"
     >
-      <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={isFlipped}
-        aria-label={`View details for ${member.name}`}
-        onClick={handleFlip}
-        onKeyDown={handleKeyDown}
-        className="relative h-full w-full rounded-3xl transition-transform duration-700 [transform-style:preserve-3d] cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
-        style={{
-          transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        }}
-      >
-        {/* CARD FRONT */}
-        <div className="absolute inset-0 h-full w-full rounded-3xl border border-white/10 bg-[#090a10] overflow-hidden shadow-2xl [backface-visibility:hidden] flex flex-col justify-between group-hover:border-indigo-500/40 transition-colors">
-          <div className="relative w-full h-[74%] overflow-hidden bg-[#0d1117]">
-            {member.image ? (
-              <Image
-                src={member.image}
-                alt={member.name}
-                fill
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                style={
-                  member.imagePosition || member.imageFit
-                    ? {
-                        ...(member.imagePosition && { objectPosition: member.imagePosition }),
-                        ...(member.imageFit && { objectFit: member.imageFit }),
-                      }
-                    : undefined
-                }
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-indigo-500/10 text-2xl font-black text-indigo-300 tracking-wider">
-                {initials}
-              </div>
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090a10] via-transparent to-transparent opacity-80" />
-            <div className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
-              Tap to Flip
-            </div>
+      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+        {member.image ? (
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.045]"
+            style={{
+              objectPosition: member.imagePosition || "center top",
+              objectFit: member.imageFit || "cover",
+            }}
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-muted">
+            <span className="font-heading text-5xl font-bold tracking-tighter text-[#F26A36]">
+              {initials}
+            </span>
           </div>
+        )}
 
-          <div className="p-4 sm:p-5 text-center flex flex-col justify-center flex-grow">
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-indigo-200 transition-colors line-clamp-1">
-              {member.name}
-            </h3>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-indigo-400 mt-1 line-clamp-1">
-              {member.position}
-            </p>
-          </div>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
+
+        <div className="absolute left-4 top-4">
+          <span className="inline-flex bg-[#F26A36] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-white">
+            {member.position}
+          </span>
         </div>
 
-        {/* CARD BACK */}
-        <div className="absolute inset-0 h-full w-full rounded-3xl border border-indigo-500/30 bg-[#090a10] p-6 shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-between text-center">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_70%)] rounded-3xl"
-          />
-
-          <div className="relative z-10 space-y-3 my-auto">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-indigo-300">
-              {member.team}
-            </div>
-
-            <div>
-              <h3 className="text-xl font-black tracking-tight text-white">
-                {member.name}
-              </h3>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-400 mt-1">
-                {member.position}
-              </p>
-            </div>
-
-            {member.domain && (
-              <div className="pt-2 border-t border-white/10">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 block mb-1">
-                  DEPARTMENT / YEAR
-                </span>
-                <p className="text-sm font-semibold text-slate-200">
-                  {member.domain}
-                </p>
-              </div>
+        {(member.linkedin || member.github) && (
+          <div className="absolute bottom-4 right-4 flex items-center gap-2">
+            {member.linkedin && (
+              <Link
+                href={member.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`LinkedIn profile of ${member.name}`}
+                className="flex h-9 w-9 items-center justify-center bg-background text-foreground transition-colors hover:bg-[#F26A36] hover:text-white"
+              >
+                <Linkedin className="h-4 w-4" />
+              </Link>
             )}
 
-            {member.bio && (
-              <p className="text-xs italic text-slate-300 line-clamp-4 px-2 pt-1">
-                &ldquo;{member.bio}&rdquo;
-              </p>
+            {member.github && (
+              <Link
+                href={member.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`GitHub profile of ${member.name}`}
+                className="flex h-9 w-9 items-center justify-center bg-background text-foreground transition-colors hover:bg-[#F26A36] hover:text-white"
+              >
+                <Github className="h-4 w-4" />
+              </Link>
             )}
           </div>
+        )}
+      </div>
 
-          {/* Social Links Footer */}
-          {(member.linkedin || member.github) && (
-            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-center gap-4">
-              {member.linkedin && (
-                <Link
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label={`LinkedIn for ${member.name}`}
-                  className="text-slate-400 hover:text-indigo-300 transition-colors p-1.5 rounded-full hover:bg-white/5"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </Link>
-              )}
-              {member.github && (
-                <Link
-                  href={member.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label={`GitHub for ${member.name}`}
-                  className="text-slate-400 hover:text-indigo-300 transition-colors p-1.5 rounded-full hover:bg-white/5"
-                >
-                  <Github className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
+      <div className="border-b border-border py-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="font-heading text-lg font-bold leading-tight tracking-tight text-foreground transition-colors group-hover:text-[#F26A36] sm:text-xl">
+              {member.name}
+            </h3>
+
+            <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#F26A36]">
+              {member.domain}
+            </p>
+          </div>
+
+          <span className="mt-1 shrink-0 text-[10px] tabular-nums text-muted-foreground">
+            {String(member.id).padStart(2, "0")}
+          </span>
+        </div>
+
+        {member.bio && (
+          <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+            {member.bio}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-center gap-4 sm:hidden">
+          {member.linkedin && (
+            <Link
+              href={member.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-[#F26A36]"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn
+            </Link>
+          )}
+
+          {member.github && (
+            <Link
+              href={member.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-[#F26A36]"
+            >
+              <Github className="h-3.5 w-3.5" />
+              GitHub
+            </Link>
           )}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
+
 
 function TeamSection({
   title,
   eyebrow,
   members,
-  featured = false,
+  sectionId,
+  sectionNumber,
 }: {
   title: string
-  eyebrow?: string
+  eyebrow: string
   members: TeamMember[]
-  featured?: boolean
+  sectionId: string
+  sectionNumber: string
 }) {
   if (!members.length) return null
 
   return (
-    <section className="mb-20">
-      <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/10">
+    <section
+      id={sectionId}
+      className="scroll-mt-32 border-b border-[#171717]/15 py-16 sm:py-20"
+    >
+      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          {eyebrow && (
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-              {eyebrow}
-            </div>
-          )}
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#F26A36]">
+            {sectionNumber} / {eyebrow}
+          </p>
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl md:text-5xl">
             {title}
           </h2>
         </div>
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-          {members.length} {members.length === 1 ? "Member" : "Members"}
-        </span>
+
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#171717]/45">
+          {String(members.length).padStart(2, "0")}{" "}
+          {members.length === 1 ? "Member" : "Members"}
+        </p>
       </div>
 
       <div
-        className={`grid gap-6 sm:grid-cols-2 ${
-          featured
-            ? members.length === 2
-              ? "lg:grid-cols-2 max-w-3xl"
-              : "lg:grid-cols-3"
-            : "lg:grid-cols-4"
+        className={`grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 ${
+          members.length === 1
+            ? "max-w-sm"
+            : members.length === 2
+              ? "max-w-3xl"
+              : members.length === 3
+                ? "max-w-5xl"
+                : "lg:grid-cols-4"
         }`}
       >
         {members.map((member) => (
@@ -668,117 +649,224 @@ function TeamSection({
   )
 }
 
+
+
 export default function TeamPage() {
+  const directory = [
+    { id: "faculty", name: "Faculty Advisory Council", members: facultyMembers },
+    { id: "board", name: "Board Members", members: boardMembers },
+    { id: "leadership", name: "Leaders & Representatives", members: leadMembers },
+    { id: "executive", name: "Executive Team", members: execMembers },
+    ...departmentalGroups.map((group) => ({
+      id: group.toLowerCase().replace(/\s+/g, "-"),
+      name: group,
+      members: groupedTeamMembers[group] ?? [],
+    })),
+    { id: "mentor", name: "Tech Mentor", members: techMentorMembers },
+  ]
+
+  const [selectedTeam, setSelectedTeam] = useState("faculty")
+
+  const activeTeam =
+    directory.find((team) => team.id === selectedTeam) ?? directory[0]
+
   return (
-    <div className="page-container relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 font-sans">
-      {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <motion.section
-        className="relative min-h-[380px] overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-12 border-b border-white/10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Background Visual Layer */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-full h-full">
-          <ParticleDriftBackground opacity={0.35} speed={0.35} density={0.6} size={0.9} />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]"
-          />
+    <main className="page-container overflow-x-hidden bg-background text-foreground">
+
+      {/* HERO */}
+      <section className="relative overflow-hidden px-6 pb-16 pt-36 sm:px-10 sm:pb-20 md:px-16 lg:px-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-0 top-16 select-none font-heading text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.035] sm:text-[28rem]"
+        >
+          26
         </div>
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <p className="mb-4 inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400 border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 rounded-full">
-            TEAM / E-CELL SVCE
-          </p>
-          <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white">
-            The People Behind E-Cell
-          </h1>
-          <motion.p
-            className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-400 font-normal"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            Meet the students and leaders behind E-cell SVCE, working together to make entrepreneurial ideas actionable.
-          </motion.p>
-        </div>
-      </motion.section>
-
-      {/* ── Team Directory ────────────────────────────────────────────────── */}
-      <div className="px-6 py-24 md:px-12">
-        <div className="mx-auto max-w-7xl">
-          {/* 0. Faculty Advisory Council */}
-          <TeamSection
-            eyebrow="01 / ADVISORY COUNCIL"
-            title="Faculty Advisory Council"
-            members={facultyMembers}
-            featured
-          />
-
-          {/* 1. Board Members / Leadership */}
-          <TeamSection
-            eyebrow="02 / EXECUTIVE BOARD"
-            title="Board Members / Leadership"
-            members={boardMembers}
-            featured
-          />
-
-          {/* 2. Leaders / Representatives */}
-          <TeamSection
-            eyebrow="03 / LEADERSHIP"
-            title="Leaders / Representatives"
-            members={leadMembers}
-            featured
-          />
-
-          {/* 3. Executive Team */}
-          <TeamSection
-            eyebrow="04 / EXECUTIVE TEAM"
-            title="Executive Team"
-            members={execMembers}
-            featured
-          />
-
-          {/* Ecosystem Callout Banner */}
-          <div className="my-20 rounded-3xl border border-indigo-500/30 bg-[#090a10] p-8 md:p-12 text-center shadow-2xl relative overflow-hidden">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.08),transparent_60%)]"
-            />
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                ONE ECOSYSTEM. MANY ROLES.
-              </span>
-              <h3 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
-                From technology and events to marketing and partnerships, our team works together to turn entrepreneurial ideas into action.
-              </h3>
-            </div>
+        <div className="relative z-10 mx-auto max-w-[1440px]">
+          <div className="mb-12 flex flex-wrap items-center gap-3">
+            <span className="h-2 w-2 bg-[#F26A36]" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#F26A36]">
+              E-CELL SVCE / OUR PEOPLE
+            </p>
+            <span className="h-px w-10 bg-border" />
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Academic Year 2026–27
+            </p>
           </div>
 
-          {/* Departmental Teams (Marketing, Design, Creative, Community, Content, Tech) */}
-          {departmentalGroups.map((groupName, idx) => {
-            const members = groupedTeamMembers[groupName] ?? []
-            return (
-              <TeamSection
-                key={groupName}
-                eyebrow={`0${idx + 5} / DEPARTMENT`}
-                title={groupName}
-                members={members}
-              />
-            )
-          })}
+          <h1 className="max-w-6xl font-heading text-[clamp(3.8rem,10vw,9.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.075em]">
+            MEET THE
+            <br />
+            PEOPLE
+            <br />
+            <span className="text-[#F26A36]">BEHIND IT.</span>
+          </h1>
 
-          {/* Tech Mentor */}
-          <TeamSection
-            eyebrow="11 / ADVISORY & MENTORSHIP"
-            title="Tech Mentor"
-            members={techMentorMembers}
-            featured
-          />
+          <div className="mt-14 flex flex-col justify-between gap-8 border-t border-border pt-7 md:flex-row md:items-end">
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+              The people behind every idea, initiative, and experience
+              at E-Cell SVCE. Meet the leaders, creators, and teams
+              building an entrepreneurial community on campus.
+            </p>
+
+            <div className="flex items-center gap-4">
+              <span className="font-heading text-5xl font-bold tracking-tighter">
+                {String(teamMembers.length + facultyMembers.length).padStart(2, "0")}
+              </span>
+              <span className="max-w-[100px] text-[9px] font-bold uppercase leading-relaxed tracking-[0.16em] text-muted-foreground">
+                People in our ecosystem
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* TEAM DIRECTORY */}
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-10 md:px-16 lg:px-20">
+
+          <div className="mb-10">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F26A36]">
+              EXPLORE OUR PEOPLE
+            </p>
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+              Meet the teams.
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+              Select a team to discover its members, roles, and backgrounds.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
+
+            {/* LEFT: TEAM LIST */}
+            <aside className="h-fit lg:sticky lg:top-28">
+              <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  Teams & Departments
+                </h3>
+                <span className="text-[10px] tabular-nums text-muted-foreground">
+                  {String(directory.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="flex gap-2 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+                {directory.map((team, index) => {
+                  const isActive = selectedTeam === team.id
+
+                  return (
+                    <button
+                      key={team.id}
+                      type="button"
+                      onClick={() => setSelectedTeam(team.id)}
+                      aria-pressed={isActive}
+                      className={`group flex min-w-[220px] items-center justify-between gap-3 border px-4 py-4 text-left transition-all lg:min-w-0 ${
+                        isActive
+                          ? "border-[#F26A36] bg-[#F26A36] text-white"
+                          : "border-transparent bg-muted/40 text-foreground hover:border-border hover:bg-muted"
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span
+                          className={`text-[10px] font-bold tabular-nums ${
+                            isActive ? "text-white/70" : "text-[#F26A36]"
+                          }`}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span className="text-xs font-semibold leading-snug">
+                          {team.name}
+                        </span>
+                      </span>
+
+                      <span
+                        className={`shrink-0 text-[10px] font-bold tabular-nums ${
+                          isActive ? "text-white" : "text-muted-foreground"
+                        }`}
+                      >
+                        {String(team.members.length).padStart(2, "0")}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </aside>
+
+            {/* RIGHT: SELECTED TEAM MEMBERS */}
+            <div className="min-w-0">
+              <div className="mb-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+                <div>
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F26A36]">
+                    SELECTED TEAM / {String(directory.findIndex((t) => t.id === selectedTeam) + 1).padStart(2, "0")}
+                  </p>
+
+                  <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+                    {activeTeam.name}
+                  </h2>
+                </div>
+
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  {String(activeTeam.members.length).padStart(2, "0")}{" "}
+                  {activeTeam.members.length === 1 ? "Member" : "Members"}
+                </p>
+              </div>
+
+              <motion.div
+                key={selectedTeam}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3"
+              >
+                {activeTeam.members.map((member) => (
+                  <TeamMemberCard key={member.id} member={member} />
+                ))}
+              </motion.div>
+
+              {activeTeam.members.length === 0 && (
+                <p className="py-16 text-sm text-muted-foreground">
+                  No members are currently listed for this team.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* JOIN THE TEAM */}
+      <section className="mt-16 bg-[#F26A36] px-6 py-20 text-white sm:px-10 md:px-16 md:py-28 lg:px-20">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 md:flex-row md:items-end">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-white/75">
+              YOUR STORY STARTS HERE
+            </p>
+
+            <h2 className="font-heading text-5xl font-bold uppercase leading-[0.9] tracking-[-0.06em] sm:text-6xl md:text-8xl">
+              MAKE ROOM
+              <br />
+              FOR YOUR
+              <br />
+              <span className="text-[#171717]">IDEAS.</span>
+            </h2>
+
+            <p className="mt-7 max-w-lg text-sm leading-7 text-white/85">
+              Have something to build, something to learn, or a community
+              you want to be part of? There is a place for you at E-Cell SVCE.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="group inline-flex w-fit items-center gap-8 border-b border-white/60 pb-3 text-xs font-bold uppercase tracking-[0.2em] transition-colors hover:border-[#171717]"
+          >
+            Get Involved
+            <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
+              →
+            </span>
+          </Link>
+        </div>
+      </section>
+    </main>
   )
 }
