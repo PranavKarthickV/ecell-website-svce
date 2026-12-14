@@ -95,31 +95,66 @@ const programmeIcons = [
   Target,
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export default function Programs({ onSelectService }: ProgramsProps) {
   const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = shouldReduceMotion === true;
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
-      <div className="editorial-container">
+    <section className="relative isolate overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
+      {/* Ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[#F26A36]/[0.035] blur-3xl"
+      />
 
+      <div className="editorial-container relative">
         {/* Header */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.8,
+            ease,
+          }}
           className="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-12 lg:items-end"
         >
           <div className="lg:col-span-8">
             <div className="section-eyebrow mb-8 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#F26A36]" />
+              <motion.span
+                initial={reduceMotion ? false : { width: 0 }}
+                whileInView={{ width: 36 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.8,
+                  ease,
+                }}
+                className="h-px bg-[#F26A36]"
+              />
               <span>What we offer</span>
             </div>
 
             <h2 className="heading-xl max-w-4xl">
               WHERE AMBITION
               <br />
-              GETS <span className="text-[#F26A36]">STRUCTURE.</span>
+              GETS{" "}
+              <span className="relative inline-block text-[#F26A36]">
+                STRUCTURE.
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.9,
+                    delay: reduceMotion ? 0 : 0.25,
+                    ease,
+                  }}
+                  className="absolute -bottom-2 left-0 h-[3px] w-full origin-left bg-[#F26A36]"
+                />
+              </span>
             </h2>
           </div>
 
@@ -131,51 +166,82 @@ export default function Programs({ onSelectService }: ProgramsProps) {
         </motion.div>
 
         {/* Programme rows */}
-        <div className="border-y border-border">
+        <div className="border-t border-border">
           {servicesData.map((service, index) => {
             const Icon = programmeIcons[index];
             const isOrange = index % 2 === 0;
+            const accentColor = isOrange
+              ? "#F26A36"
+              : "var(--color-blue)";
 
             return (
               <motion.article
                 key={service.title}
                 initial={
-                  shouldReduceMotion ? false : { opacity: 0, y: 20 }
+                  reduceMotion ? false : { opacity: 0, y: 30 }
                 }
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.55,
-                  delay: shouldReduceMotion ? 0 : index * 0.07,
+                  duration: reduceMotion ? 0 : 0.75,
+                  delay: reduceMotion ? 0 : index * 0.12,
+                  ease,
                 }}
-                className="group grid gap-6 border-b border-border py-8 last:border-b-0 sm:py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-12"
+                whileHover={
+                  reduceMotion
+                    ? undefined
+                    : { y: -3 }
+                }
+                className="group relative grid gap-6 border-b border-border py-8 transition-colors duration-300 sm:py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-12"
               >
+                {/* Animated top accent */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.85,
+                    delay: reduceMotion ? 0 : index * 0.12 + 0.15,
+                    ease,
+                  }}
+                  className="absolute left-0 top-0 h-px w-full origin-left"
+                  style={{ backgroundColor: accentColor }}
+                />
+
                 {/* Index and icon */}
                 <div className="flex items-center gap-5 md:col-span-2 md:flex-col md:items-start md:gap-5">
                   <span
-                    className={`text-xs font-bold tracking-widest ${
-                      isOrange
-                        ? "text-[#F26A36]"
-                        : "text-[var(--color-blue)]"
-                    }`}
+                    className="text-xs font-bold tracking-widest"
+                    style={{ color: accentColor }}
                   >
                     0{index + 1}
                   </span>
 
-                  <div
+                  <motion.div
+                    whileHover={
+                      reduceMotion
+                        ? undefined
+                        : { y: -4, rotate: -5, scale: 1.06 }
+                    }
+                    transition={{ duration: 0.3, ease }}
                     className={`flex h-12 w-12 items-center justify-center rounded-sm border transition-colors duration-300 ${
                       isOrange
-                        ? "border-[#F26A36]/25 bg-[#F26A36]/10 text-[#F26A36] group-hover:bg-[#F26A36] group-hover:text-white"
-                        : "border-[var(--color-blue)]/25 bg-[var(--color-blue)]/10 text-[var(--color-blue)] group-hover:bg-[var(--color-blue)] group-hover:text-white"
+                        ? "border-[#F26A36]/25 bg-[#F26A36]/10 text-[#F26A36] group-hover:border-[#F26A36] group-hover:bg-[#F26A36] group-hover:text-white"
+                        : "border-[var(--color-blue)]/25 bg-[var(--color-blue)]/10 text-[var(--color-blue)] group-hover:border-[var(--color-blue)] group-hover:bg-[var(--color-blue)] group-hover:text-white"
                     }`}
                   >
-                    <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
-                  </div>
+                    <Icon
+                      size={21}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </motion.div>
                 </div>
 
                 {/* Main content */}
-                <div className="md:col-span-7">
-                  <h3 className="font-heading text-2xl font-bold leading-tight tracking-[-0.045em] text-foreground transition-colors duration-300 group-hover:text-[#F26A36] sm:text-3xl lg:text-4xl">
+                <div className="min-w-0 md:col-span-7">
+                  <h3 className="font-heading text-2xl font-bold leading-tight tracking-[-0.045em] text-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#F26A36] sm:text-3xl lg:text-4xl">
                     {service.title}
                   </h3>
 
@@ -201,10 +267,14 @@ export default function Programs({ onSelectService }: ProgramsProps) {
 
                   <Link
                     href={service.route}
-                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground transition-colors hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue)] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                    className="group/link inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground transition-colors hover:text-[var(--color-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue)] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                   >
                     Explore Programme
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover/link:-translate-y-1 group-hover/link:translate-x-1"
+                    />
                   </Link>
                 </div>
               </motion.article>
@@ -213,7 +283,17 @@ export default function Programs({ onSelectService }: ProgramsProps) {
         </div>
 
         {/* Bottom note */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.7,
+            delay: reduceMotion ? 0 : 0.2,
+            ease,
+          }}
+          className="mt-6 flex flex-wrap items-center justify-between gap-3"
+        >
           <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Opportunities to turn ideas into action
           </span>
@@ -221,7 +301,7 @@ export default function Programs({ onSelectService }: ProgramsProps) {
           <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Four pathways
           </span>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

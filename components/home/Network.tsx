@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 
 export interface Speaker {
   name: string;
@@ -54,29 +55,61 @@ export const featuredSpeakers: Speaker[] = [
   },
 ];
 
-export default function Network() {
-  const [isSpeakersPaused, setIsSpeakersPaused] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+const ease = [0.22, 1, 0.36, 1] as const;
 
+export default function Network() {
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+
+  const shouldReduceMotion = useReducedMotion();
   const prefersReducedMotion = shouldReduceMotion === true;
-  const isPaused = isSpeakersPaused || prefersReducedMotion;
+
+  const isPaused =
+    isManuallyPaused ||
+    isHovered ||
+    isFocused ||
+    prefersReducedMotion;
 
   const duplicatedSpeakers = [...featuredSpeakers, ...featuredSpeakers];
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-background py-[var(--section-space)] text-foreground transition-colors duration-300">
-      <div className="editorial-container">
+    <section className="relative isolate overflow-hidden border-t border-border bg-background py-[var(--section-space)] text-foreground transition-colors duration-300">
+      {/* Ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-[var(--color-blue)]/[0.055] blur-[130px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 bottom-0 h-[360px] w-[360px] rounded-full bg-[var(--color-orange)]/[0.045] blur-[130px]"
+      />
+
+      <div className="editorial-container relative">
         {/* Section heading */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.8,
+            ease,
+          }}
           className="mb-12 flex flex-col justify-between gap-7 md:mb-16 md:flex-row md:items-end"
         >
           <div className="max-w-3xl">
-            <div className="section-eyebrow mb-5">
-              <span className="h-[2px] w-8 bg-[var(--color-orange)]" />
+            <div className="section-eyebrow mb-5 flex items-center gap-3">
+              <motion.span
+                initial={prefersReducedMotion ? false : { width: 0 }}
+                whileInView={{ width: 32 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.8,
+                  ease,
+                }}
+                className="h-[2px] bg-[var(--color-orange)]"
+              />
               Founder & Industry Network
             </div>
 
@@ -84,7 +117,21 @@ export default function Network() {
               Learn From
               <br />
               People Who{" "}
-              <span className="text-[var(--color-orange)]">Build.</span>
+              <span className="relative inline-block text-[var(--color-orange)]">
+                Build.
+                <motion.span
+                  aria-hidden="true"
+                  initial={prefersReducedMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.8,
+                    delay: prefersReducedMotion ? 0 : 0.2,
+                    ease,
+                  }}
+                  className="absolute -bottom-1 left-0 h-[3px] w-full origin-left bg-[var(--color-orange)]"
+                />
+              </span>
             </h2>
           </div>
 
@@ -96,43 +143,69 @@ export default function Network() {
             </p>
 
             <div className="mt-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-blue)]">
-              <span className="h-2 w-2 rounded-full bg-[var(--color-blue)]" />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-blue)] opacity-30" />
+                <span className="relative h-2 w-2 rounded-full bg-[var(--color-blue)]" />
+              </span>
               Learning beyond the classroom
             </div>
           </div>
         </motion.div>
 
-        {/* Speaker marquee */}
+        {/* Speaker showcase */}
         <div
           className="relative"
-          onMouseEnter={() => setIsSpeakersPaused(true)}
-          onMouseLeave={() => setIsSpeakersPaused(false)}
-          onFocusCapture={() => setIsSpeakersPaused(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onFocusCapture={() => setIsFocused(true)}
           onBlurCapture={(event) => {
             if (
               !event.currentTarget.contains(
                 event.relatedTarget as Node | null
               )
             ) {
-              setIsSpeakersPaused(false);
+              setIsFocused(false);
             }
           }}
-          onTouchStart={() => setIsSpeakersPaused(true)}
-          onTouchEnd={() => setIsSpeakersPaused(false)}
           aria-label="Speakers and industry connections"
         >
+          {/* Edge fades */}
           <div
-            className="speaker-marquee-track flex w-max gap-5 py-3"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-background to-transparent sm:w-16"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-background to-transparent sm:w-16"
+          />
+
+          <div
+            className="speaker-marquee-track flex w-max gap-5 py-4"
             aria-live="off"
           >
             {duplicatedSpeakers.map((speaker, index) => {
               const isDuplicate = index >= featuredSpeakers.length;
 
               return (
-                <article
+                <motion.article
                   key={`${speaker.name}-${index}`}
                   aria-hidden={isDuplicate}
-                  className="group flex w-[min(calc(100vw-3rem),19rem)] shrink-0 flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-[var(--color-orange)]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] sm:w-[20rem]"
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, y: 24 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.65,
+                    delay: prefersReducedMotion
+                      ? 0
+                      : (index % featuredSpeakers.length) * 0.07,
+                    ease,
+                  }}
+                  className="group relative flex w-[min(calc(100vw-3rem),19rem)] shrink-0 flex-col overflow-hidden border border-border bg-card transition-all duration-500 hover:-translate-y-2 hover:border-[var(--color-orange)]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] sm:w-[20rem]"
                 >
                   {/* Speaker image */}
                   <div className="relative aspect-[4/5] overflow-hidden bg-muted">
@@ -144,19 +217,40 @@ export default function Network() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                    />
 
-                    <span className="absolute bottom-4 left-5 text-[9px] font-bold uppercase tracking-[0.2em] text-white">
+                    {/* Image corner accent */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute right-4 top-4 h-8 w-8 border-r border-t border-white/60 transition-all duration-500 group-hover:right-3 group-hover:top-3 group-hover:h-10 group-hover:w-10"
+                    />
+
+                    <span className="absolute bottom-5 left-5 text-[9px] font-bold uppercase tracking-[0.2em] text-white">
                       SVCE / E-CELL
+                    </span>
+
+                    <span className="absolute bottom-4 right-5 flex h-8 w-8 items-center justify-center border border-white/30 bg-black/20 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                      <ArrowUpRight size={15} aria-hidden="true" />
                     </span>
                   </div>
 
                   {/* Speaker information */}
                   <div className="flex min-h-[12rem] flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[var(--color-orange)]">
-                        Industry Network
-                      </span>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[var(--color-orange)]">
+                          Industry Network
+                        </span>
+
+                        <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
+                          {String(
+                            (index % featuredSpeakers.length) + 1
+                          ).padStart(2, "0")}
+                        </span>
+                      </div>
 
                       <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-foreground transition-colors duration-300 group-hover:text-[var(--color-orange)]">
                         {speaker.name}
@@ -172,33 +266,69 @@ export default function Network() {
                         Speaker Profile
                       </span>
 
-                      <span className="h-2 w-2 rounded-full bg-[var(--color-blue)] transition-colors duration-300 group-hover:bg-[var(--color-orange)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-blue)] transition-all duration-300 group-hover:scale-150 group-hover:bg-[var(--color-orange)]" />
                     </div>
                   </div>
-                </article>
+
+                  {/* Bottom hover accent */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-[var(--color-orange)] transition-all duration-500 group-hover:w-full"
+                  />
+                </motion.article>
               );
             })}
           </div>
+        </div>
 
-          {/* Marquee controls */}
-          <div className="mt-8 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+        {/* Marquee controls */}
+        <div className="mt-8 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-              {String(featuredSpeakers.length).padStart(2, "0")} People in Our
-              Network
+              {String(featuredSpeakers.length).padStart(2, "0")} People in Our Network
             </p>
+
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              Founders, leaders and ecosystem builders
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+              {prefersReducedMotion
+                ? "Reduced motion"
+                : isManuallyPaused
+                  ? "Playback paused"
+                  : isPaused
+                    ? "Temporarily paused"
+                    : "Auto scrolling"}
+            </span>
 
             <button
               type="button"
-              onClick={() => setIsSpeakersPaused((previous) => !previous)}
+              onClick={() =>
+                setIsManuallyPaused((previous) => !previous)
+              }
               disabled={prefersReducedMotion}
-              aria-pressed={isSpeakersPaused}
-              className="w-fit text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-blue)] transition-colors hover:text-[var(--color-orange)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-orange)] disabled:cursor-default disabled:opacity-60"
+              aria-pressed={isManuallyPaused}
+              aria-label={
+                isManuallyPaused
+                  ? "Resume speaker scrolling"
+                  : "Pause speaker scrolling"
+              }
+              className="group inline-flex min-h-11 items-center justify-center gap-3 border border-border bg-card px-5 text-[10px] font-bold uppercase tracking-[0.15em] text-foreground transition-all duration-300 hover:border-[var(--color-orange)] hover:bg-[var(--color-orange)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-orange)] focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {prefersReducedMotion
-                ? "Motion reduced"
-                : isSpeakersPaused
-                  ? "Resume Motion +"
-                  : "Pause Motion −"}
+              {isManuallyPaused ? (
+                <>
+                  <Play size={15} fill="currentColor" aria-hidden="true" />
+                  Resume
+                </>
+              ) : (
+                <>
+                  <Pause size={15} fill="currentColor" aria-hidden="true" />
+                  Pause
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -206,8 +336,9 @@ export default function Network() {
 
       <style jsx>{`
         .speaker-marquee-track {
-          animation: speaker-scroll 70s linear infinite;
+          animation: speaker-scroll 85s linear infinite;
           animation-play-state: ${isPaused ? "paused" : "running"};
+          will-change: transform;
         }
 
         @keyframes speaker-scroll {
@@ -222,6 +353,7 @@ export default function Network() {
         @media (prefers-reduced-motion: reduce) {
           .speaker-marquee-track {
             animation: none;
+            transform: none;
           }
         }
       `}</style>

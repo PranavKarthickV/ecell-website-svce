@@ -51,32 +51,64 @@ const pastEvents = [
   },
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export default function EventsPreview() {
   const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = shouldReduceMotion === true;
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
-      <div className="editorial-container">
+    <section className="relative isolate overflow-hidden border-t border-border bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
+      {/* Ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-1/4 h-[420px] w-[420px] rounded-full bg-[var(--color-blue)]/[0.045] blur-[130px]"
+      />
 
+      <div className="editorial-container relative">
         {/* Header */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.8,
+            ease,
+          }}
           className="mb-12 grid gap-8 border-b border-border pb-9 sm:mb-14 md:grid-cols-12 md:items-end"
         >
           <div className="md:col-span-8">
             <div className="section-eyebrow mb-8 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#F26A36]" />
+              <motion.span
+                initial={reduceMotion ? false : { width: 0 }}
+                whileInView={{ width: 36 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.8,
+                  ease,
+                }}
+                className="h-px bg-[#F26A36]"
+              />
               <span>Campus & regional events</span>
             </div>
 
             <h2 className="heading-xl max-w-4xl">
               WHERE INNOVATORS
               <br />
-              <span className="text-[var(--color-blue)]">
+              <span className="relative inline-block text-[var(--color-blue)]">
                 COME TOGETHER.
+                <motion.span
+                  aria-hidden="true"
+                  initial={reduceMotion ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.9,
+                    delay: reduceMotion ? 0 : 0.2,
+                    ease,
+                  }}
+                  className="absolute -bottom-2 left-0 h-[3px] w-full origin-left bg-[var(--color-blue)]"
+                />
               </span>
             </h2>
           </div>
@@ -102,25 +134,41 @@ export default function EventsPreview() {
         </motion.div>
 
         {/* Events layout */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-
+        <div className="grid gap-7 lg:grid-cols-12 lg:gap-8">
           {/* Featured event */}
           <motion.article
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.85,
+              ease,
+            }}
             className="group overflow-hidden border border-border bg-card lg:col-span-7"
           >
             {/* Featured image */}
-            <div className="relative aspect-[16/10] overflow-hidden bg-muted sm:aspect-[16/9]">
+            <motion.div
+              initial={
+                reduceMotion
+                  ? false
+                  : { clipPath: "inset(0 0 100% 0)" }
+              }
+              whileInView={{ clipPath: "inset(0 0 0% 0)" }}
+              viewport={{ once: true }}
+              transition={{
+                duration: reduceMotion ? 0 : 1,
+                delay: reduceMotion ? 0 : 0.15,
+                ease,
+              }}
+              className="relative aspect-[16/10] overflow-hidden bg-muted sm:aspect-[16/9]"
+            >
               <Image
                 src={featuredEvent.image}
                 alt={featuredEvent.title}
                 fill
                 priority={false}
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />
 
               <div
@@ -135,7 +183,20 @@ export default function EventsPreview() {
               <span className="absolute bottom-5 left-5 text-[9px] font-bold uppercase tracking-[0.2em] text-white">
                 Featured archive event
               </span>
-            </div>
+
+              <motion.span
+                aria-hidden="true"
+                initial={reduceMotion ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.8,
+                  delay: reduceMotion ? 0 : 0.8,
+                  ease,
+                }}
+                className="absolute bottom-0 left-0 h-1 w-full origin-left bg-[#F26A36]"
+              />
+            </motion.div>
 
             {/* Featured content */}
             <div className="p-5 sm:p-7 lg:p-8">
@@ -169,87 +230,182 @@ export default function EventsPreview() {
 
               <Link
                 href="/events"
-                className="mt-7 inline-flex items-center gap-3 border-t border-border pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-blue)] transition-colors hover:text-[#F26A36] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                className="group/archive mt-7 inline-flex items-center gap-3 border-t border-border pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-blue)] transition-colors hover:text-[#F26A36] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26A36] focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 View event archive
-                <MoveUpRight size={16} aria-hidden="true" />
+                <MoveUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover/archive:-translate-y-1 group-hover/archive:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </motion.article>
 
-          {/* Supporting events */}
+          {/* Supporting events — dedicated timeline rail */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            {pastEvents.map((event, index) => (
-              <motion.article
-                key={event.title}
-                initial={
-                  shouldReduceMotion ? false : { opacity: 0, x: 20 }
-                }
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.5,
-                  delay: shouldReduceMotion ? 0 : index * 0.08,
-                }}
-                className="group flex flex-1 flex-col justify-between border border-border bg-card p-4 transition-colors duration-300 hover:border-[#F26A36]/50 sm:p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="bg-[var(--color-blue)]/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--color-blue)]">
-                      {event.category}
-                    </span>
+            {pastEvents.map((event, index) => {
+              const isLast = index === pastEvents.length - 1;
 
-                    <span className="text-[10px] font-medium text-muted-foreground">
-                      {event.date}
-                    </span>
-                  </div>
+              return (
+                <motion.article
+                  key={event.title}
+                  initial={
+                    reduceMotion
+                      ? false
+                      : { opacity: 0, x: 24 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.7,
+                    delay: reduceMotion ? 0 : index * 0.15,
+                    ease,
+                  }}
+                  className="group relative grid flex-1 grid-cols-[24px_minmax(0,1fr)] gap-3"
+                >
+                  {/* Dedicated timeline column */}
+                  <div className="relative">
+                    {/* Connector to the next marker */}
+                    {!isLast && (
+                      <motion.div
+                        aria-hidden="true"
+                        initial={
+                          reduceMotion ? false : { scaleY: 0 }
+                        }
+                        whileInView={{ scaleY: 1 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.8,
+                          delay: reduceMotion ? 0 : index * 0.15 + 0.25,
+                          ease,
+                        }}
+                        className="absolute bottom-[-51px] left-1/2 top-[35px] w-px origin-top -translate-x-1/2 bg-border"
+                      />
+                    )}
 
-                  <div className="mt-4 flex gap-4">
-                    <div className="relative h-20 w-24 shrink-0 overflow-hidden bg-muted sm:h-24 sm:w-28">
-                      <Image
-                        src={event.image}
-                        alt={event.title}
-                        fill
-                        sizes="112px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    {/* Marker */}
+                    <div className="absolute left-1/2 top-[26px] z-10 flex h-[18px] w-[18px] -translate-x-1/2 items-center justify-center">
+                      {/* Animated outer ring */}
+                      <motion.span
+                        aria-hidden="true"
+                        initial={
+                          reduceMotion
+                            ? false
+                            : { scale: 0.5, opacity: 0 }
+                        }
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.5,
+                          delay: reduceMotion ? 0 : index * 0.15 + 0.2,
+                          ease,
+                        }}
+                        className="absolute inset-0 rounded-full border border-[#F26A36]/60"
+                      />
+
+                      {/* Subtle center point */}
+                      <motion.span
+                        aria-hidden="true"
+                        initial={
+                          reduceMotion
+                            ? false
+                            : { scale: 0, opacity: 0 }
+                        }
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.35,
+                          delay: reduceMotion ? 0 : index * 0.15 + 0.35,
+                          ease,
+                        }}
+                        className="h-[5px] w-[5px] rounded-full bg-[#F26A36]"
                       />
                     </div>
-
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-[#F26A36] sm:text-lg">
-                        {event.title}
-                      </h3>
-
-                      <p className="mt-2 line-clamp-2 text-xs leading-[1.7] text-muted-foreground">
-                        {event.description}
-                      </p>
-                    </div>
                   </div>
-                </div>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-                  <span className="inline-flex min-w-0 items-center gap-2 text-[10px] font-medium text-muted-foreground">
-                    <MapPin
-                      size={13}
-                      className="shrink-0 text-[var(--color-blue)]"
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{event.location}</span>
-                  </span>
+                  {/* Event card */}
+                  <motion.div
+                    whileHover={
+                      reduceMotion ? undefined : { y: -3 }
+                    }
+                    transition={{ duration: 0.3, ease }}
+                    className="flex min-w-0 flex-col justify-between border border-border bg-card p-4 transition-colors duration-300 hover:border-[#F26A36]/50 sm:p-5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="bg-[var(--color-blue)]/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--color-blue)]">
+                          {event.category}
+                        </span>
 
-                  <ArrowRight
-                    size={15}
-                    className="shrink-0 text-[#F26A36] transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </motion.article>
-            ))}
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          {event.date}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex gap-4">
+                        <div className="relative h-20 w-24 shrink-0 overflow-hidden bg-muted sm:h-24 sm:w-28">
+                          <Image
+                            src={event.image}
+                            alt={event.title}
+                            fill
+                            sizes="112px"
+                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                          />
+
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10"
+                          />
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="font-heading text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-[#F26A36] sm:text-lg">
+                            {event.title}
+                          </h3>
+
+                          <p className="mt-2 line-clamp-2 text-xs leading-[1.7] text-muted-foreground">
+                            {event.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                      <span className="inline-flex min-w-0 items-center gap-2 text-[10px] font-medium text-muted-foreground">
+                        <MapPin
+                          size={13}
+                          className="shrink-0 text-[var(--color-blue)]"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{event.location}</span>
+                      </span>
+
+                      <ArrowRight
+                        size={15}
+                        className="shrink-0 text-[#F26A36] transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </motion.div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
 
         {/* Archive note */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.7,
+            delay: reduceMotion ? 0 : 0.2,
+            ease,
+          }}
+          className="mt-7 flex flex-wrap items-center justify-between gap-3"
+        >
           <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Event archive highlights
           </span>
@@ -257,7 +413,7 @@ export default function EventsPreview() {
           <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
             2024 — 2025
           </span>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
