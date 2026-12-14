@@ -1,39 +1,44 @@
-"use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import Image from "next/image"
-import { ArrowRight, Calendar, Clock, MapPin, Sparkles, Users } from "lucide-react"
-import ParticleDriftBackground from "@/components/ui/ParticleDriftBackground"
+"use client";
+
+import { useState, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  Clock3,
+  MapPin,
+  Users,
+  Sparkles,
+  Archive,
+  ChevronDown,
+} from "lucide-react";
 
 type Participant = {
-  id: number
-  name: string
-  studentClass: string
-  idea?: string
-  description?: string
-}
+  id: number;
+  name: string;
+  studentClass: string;
+  idea?: string;
+  description?: string;
+};
 
 type Event = {
-  id: number
-  title: string
-  category: string
-  description: string
-  date: string
-  location: string
-  participantsInfo: string
-  image: string
-  color: "primary" | "secondary" | "accent"
-  participants?: Participant[]
-  time?: string
-  featured?: boolean
-}
-
-const colorVariants = {
-  primary: "bg-indigo-500/10 text-indigo-300 border-indigo-500/30",
-  secondary: "bg-purple-500/10 text-purple-300 border-purple-500/30",
-  accent: "bg-teal-500/10 text-teal-300 border-teal-500/30",
-}
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  date: string;
+  location: string;
+  participantsInfo: string;
+  image: string;
+  color: "primary" | "secondary" | "accent";
+  participants?: Participant[];
+  time?: string;
+  featured?: boolean;
+};
 
 const events: Event[] = [
   {
@@ -176,7 +181,8 @@ const events: Event[] = [
     id: 15,
     title: "Meme Marketing Competition",
     category: "Competition",
-    description: "A creative challenge where students designed witty and impactful marketing memes blending humor with branding.",
+    description:
+      "A creative challenge where students designed witty and impactful marketing memes blending humor with branding.",
     date: "March 17, 2024",
     location: "SVCE (Highways 2024)",
     participantsInfo: "Winners Announced",
@@ -220,7 +226,8 @@ const events: Event[] = [
     date: "February 5, 2024",
     location: "Online (E-Lobby Webinar Series)",
     participantsInfo: "Open to all students",
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop&crop=center",
+    image:
+      "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop&crop=center",
     color: "accent",
   },
   {
@@ -325,18 +332,20 @@ const events: Event[] = [
     image: "/events/esummit.jpg",
     color: "accent",
   },
-]
+];
 
 const recentEvents: Event[] = [
   {
     id: 1001,
     title: "Startup Surge'25",
     category: "Startup Pitching",
-    description: "Startup Surge'25 brought students into a startup pitching environment where ideas were presented before industry judges. The event focused on pitching, mentorship, feedback, incubation opportunities, and pathways for scaling promising ideas.",
+    description:
+      "Startup Surge'25 brought students into a startup pitching environment where ideas were presented before industry judges. The event focused on pitching, mentorship, feedback, incubation opportunities, and pathways for scaling promising ideas.",
     date: "9 April 2025",
     time: "9:00 AM – 3:00 PM",
     location: "Function Hall",
-    participantsInfo: "Arvind A R, Ashok Leyland · Yogeshwara Govindaraj, Zoho Commerce · Nithin Alexander, Entrepreneurs of Madras",
+    participantsInfo:
+      "Arvind A R, Ashok Leyland · Yogeshwara Govindaraj, Zoho Commerce · Nithin Alexander, Entrepreneurs of Madras",
     image: "/events/startup-surge-25-event-collage.png",
     color: "primary",
     featured: true,
@@ -345,7 +354,8 @@ const recentEvents: Event[] = [
     id: 1002,
     title: "Highways 2025 · Roast Tank",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A reverse Shark Tank-style challenge where participants explored absurd ideas, creative pitching, and unconventional business thinking.",
+    description:
+      "A reverse Shark Tank-style challenge where participants explored absurd ideas, creative pitching, and unconventional business thinking.",
     date: "24 April 2025",
     time: "1:00 PM – 4:00 PM",
     location: "Video Hall",
@@ -358,7 +368,8 @@ const recentEvents: Event[] = [
     id: 1003,
     title: "Highways 2025 · Monopoly Madness",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A strategy-driven challenge focused on negotiation, financial planning, and decision-making.",
+    description:
+      "A strategy-driven challenge focused on negotiation, financial planning, and decision-making.",
     date: "25 April 2025",
     time: "1:00 PM – 4:00 PM",
     location: "EG Hall",
@@ -370,7 +381,8 @@ const recentEvents: Event[] = [
     id: 1004,
     title: "Highways 2025 · EPL 2025",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A three-round pitching challenge designed to test participants' ability to develop and communicate business ideas.",
+    description:
+      "A three-round pitching challenge designed to test participants' ability to develop and communicate business ideas.",
     date: "26 April 2025",
     time: "9:30 AM – 12:30 PM",
     location: "Biotech Seminar Hall",
@@ -382,7 +394,8 @@ const recentEvents: Event[] = [
     id: 1005,
     title: "Highways 2025 · Opinion Buzz",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A campus engagement activity built around spontaneous questions, opinions, and quick thinking.",
+    description:
+      "A campus engagement activity built around spontaneous questions, opinions, and quick thinking.",
     date: "",
     location: "SVCE Campus",
     participantsInfo: "Highways 2025",
@@ -393,7 +406,8 @@ const recentEvents: Event[] = [
     id: 1006,
     title: "MSME Idea Hackathon 5.0",
     category: "Hackathon • Innovation • Entrepreneurship",
-    description: "MSME Idea Hackathon 5.0 encouraged students to develop innovative solutions around real-world challenges, connecting entrepreneurship with technology, sustainability, and national innovation priorities.",
+    description:
+      "MSME Idea Hackathon 5.0 encouraged students to develop innovative solutions around real-world challenges, connecting entrepreneurship with technology, sustainability, and national innovation priorities.",
     date: "18 August 2025",
     time: "9:30 AM – 3:30 PM",
     location: "Library Conference Hall & Seminar Hall",
@@ -406,10 +420,12 @@ const recentEvents: Event[] = [
     id: 1007,
     title: "Startify 3.0",
     category: "Startup Ecosystem • Entrepreneurship",
-    description: "Startify 3.0 introduced students to the wider startup ecosystem through initiatives and opportunities connected with CED Anna University, including prototyping, pitching, entrepreneurship, and funding opportunities.",
+    description:
+      "Startify 3.0 introduced students to the wider startup ecosystem through initiatives and opportunities connected with CED Anna University, including prototyping, pitching, entrepreneurship, and funding opportunities.",
     date: "Academic Year 2025–26",
     location: "Anna University",
-    participantsInfo: "Startup Café Prototyping Hackathon · Pitch X · Startup Mughavari · Guru's Pitch · Scholar's Spin-Off",
+    participantsInfo:
+      "Startup Café Prototyping Hackathon · Pitch X · Startup Mughavari · Guru's Pitch · Scholar's Spin-Off",
     image: "/events/startify-3-poster-1.png",
     color: "primary",
   },
@@ -417,10 +433,12 @@ const recentEvents: Event[] = [
     id: 1008,
     title: "SIP 2025",
     category: "Student Induction • Entrepreneurship",
-    description: "SIP 2025 introduced students to the E-Cell entrepreneurial ecosystem and its opportunities for learning, experimentation, and growth.",
+    description:
+      "SIP 2025 introduced students to the E-Cell entrepreneurial ecosystem and its opportunities for learning, experimentation, and growth.",
     date: "18 September 2025",
     location: "SVCE",
-    participantsInfo: "E-Cell ecosystem · Events · Mentorship · Incubation · Industry collaborations · Hackathons · Pitching · Workshops · Community meetups · Builders Guild",
+    participantsInfo:
+      "E-Cell ecosystem · Events · Mentorship · Incubation · Industry collaborations · Hackathons · Pitching · Workshops · Community meetups · Builders Guild",
     image: "/events/sip-2025.png",
     color: "secondary",
   },
@@ -428,7 +446,8 @@ const recentEvents: Event[] = [
     id: 1009,
     title: "Calibration'25 · E-Olympics",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A business challenge focused on problem solving, strategic bidding, and creative business tasks.",
+    description:
+      "A business challenge focused on problem solving, strategic bidding, and creative business tasks.",
     date: "19 September 2025",
     time: "10:30 AM – 2:00 PM",
     location: "Biotech Seminar Hall",
@@ -440,7 +459,8 @@ const recentEvents: Event[] = [
     id: 1010,
     title: "Calibration'25 · Startup Showdown",
     category: "Entrepreneurship • Strategy • Competition",
-    description: "A startup pitching challenge where participants presented and defended their ideas.",
+    description:
+      "A startup pitching challenge where participants presented and defended their ideas.",
     date: "20 September 2025",
     time: "10:45 AM – 1:45 PM",
     location: "CB 523–524",
@@ -452,10 +472,12 @@ const recentEvents: Event[] = [
     id: 1011,
     title: "Technology Transfer Workshop",
     category: "Technology Transfer • IP • Commercialization",
-    description: "A focused workshop exploring how technical innovations can move beyond prototypes toward technology transfer, intellectual property, and commercialization.",
+    description:
+      "A focused workshop exploring how technical innovations can move beyond prototypes toward technology transfer, intellectual property, and commercialization.",
     date: "23–24 September 2025",
     location: "Library Seminar Hall",
-    participantsInfo: "Ideathon / Hackathon participants · Sarabesh Sriram, Founder & Partner, Stacia Corp",
+    participantsInfo:
+      "Ideathon / Hackathon participants · Sarabesh Sriram, Founder & Partner, Stacia Corp",
     image: "/events/technology-transfer-workshop-collage.png",
     color: "accent",
   },
@@ -463,11 +485,13 @@ const recentEvents: Event[] = [
     id: 1012,
     title: "Recruitment of E-Cell Core Members",
     category: "Community • Leadership • Recruitment",
-    description: "The E-Cell core team recruitment process brought students into leadership and execution roles across the entrepreneurship ecosystem.",
+    description:
+      "The E-Cell core team recruitment process brought students into leadership and execution roles across the entrepreneurship ecosystem.",
     date: "2 October 2025",
     time: "8:30 AM – 4:30 PM",
     location: "Google Meet",
-    participantsInfo: "25 new members · Marketing · Content · Social Media · Design · Developers · Executives",
+    participantsInfo:
+      "25 new members · Marketing · Content · Social Media · Design · Developers · Executives",
     image: "/events/social-media-outreach.png",
     color: "primary",
   },
@@ -475,11 +499,13 @@ const recentEvents: Event[] = [
     id: 1013,
     title: "E-Cell Inauguration Ceremony 2025–2026",
     category: "Inauguration • Guest Lecture • Entrepreneurship",
-    description: "The E-Cell Inauguration Ceremony 2025–2026 marked the beginning of a new academic cycle of entrepreneurship activities and featured a guest lecture on the journey of building a startup.",
+    description:
+      "The E-Cell Inauguration Ceremony 2025–2026 marked the beginning of a new academic cycle of entrepreneurship activities and featured a guest lecture on the journey of building a startup.",
     date: "6 October 2025",
     time: "9:30 AM – 2:00 PM",
     location: "Library Seminar Hall",
-    participantsInfo: "Ajay Prasath G.A., Founder & CEO, Loopmans Automation",
+    participantsInfo:
+      "Ajay Prasath G.A., Founder & CEO, Loopmans Automation",
     image: "/events/inauguration-2025-26-group.png",
     color: "accent",
   },
@@ -487,10 +513,12 @@ const recentEvents: Event[] = [
     id: 1014,
     title: "Builders Guild Website Launch",
     category: "Digital Platform • Mentorship • Entrepreneurship",
-    description: "The Builders Guild website was launched as a structured digital space for practical mentorship, expert guidance, networking, and support throughout the entrepreneurial journey.",
+    description:
+      "The Builders Guild website was launched as a structured digital space for practical mentorship, expert guidance, networking, and support throughout the entrepreneurial journey.",
     date: "2025–26",
     location: "SVCE Digital Platform",
-    participantsInfo: "Ideation · Validation · Development · Scaling · Mentorship · Networking",
+    participantsInfo:
+      "Ideation · Validation · Development · Scaling · Mentorship · Networking",
     image: "/events/builders-guild-website-launch.png",
     color: "secondary",
   },
@@ -498,7 +526,8 @@ const recentEvents: Event[] = [
     id: 1015,
     title: "E-Cell Website Launch",
     category: "Digital Platform • Community",
-    description: "The revamped E-Cell website was launched as a digital hub bringing together the organization's vision, mission, achievements, projects, events, and entrepreneurial ecosystem.",
+    description:
+      "The revamped E-Cell website was launched as a digital hub bringing together the organization's vision, mission, achievements, projects, events, and entrepreneurial ecosystem.",
     date: "2025–26",
     location: "Official E-Cell SVCE Website",
     participantsInfo: "Digital platform",
@@ -509,156 +538,230 @@ const recentEvents: Event[] = [
     id: 1016,
     title: "Social Media Presence & Outreach Portfolio",
     category: "Community • Digital Outreach",
-    description: "An outreach initiative focused on strengthening the digital presence of E-Cell and extending its entrepreneurship ecosystem, activities, and opportunities to a wider student community.",
+    description:
+      "An outreach initiative focused on strengthening the digital presence of E-Cell and extending its entrepreneurship ecosystem, activities, and opportunities to a wider student community.",
     date: "2025–26",
     location: "Digital Outreach",
     participantsInfo: "E-Cell outreach portfolio",
     image: "/events/social-media-outreach.png",
     color: "secondary",
   },
-]
+];
 
-const retainedRecentEvents = [...recentEvents, ...events.filter((event) => [20, 21].includes(event.id))]
-const historicalYears = ["2024", "2023", "2022"]
+const retainedRecentEvents = [
+  ...recentEvents,
+  ...events.filter((event) => [20, 21].includes(event.id)),
+];
+
+const historicalYears = ["2024", "2023", "2022"];
 
 const academicYears = [
   { id: "2025-26", label: "2025–26" },
   { id: "2024-25", label: "2024–25" },
   { id: "2023-24", label: "2023–24" },
   { id: "archive", label: "Earlier Archive" },
-]
+];
+
+const colorVariants = {
+  primary:
+    "border-[#F26A36]/30 bg-[#F26A36]/10 text-[#F26A36]",
+  secondary:
+    "border-[#315F91]/30 bg-[#315F91]/10 text-[#315F91] dark:text-[#79A6D4]",
+  accent:
+    "border-foreground/15 bg-foreground/[0.06] text-foreground/70",
+};
 
 function eventYear(event: Event) {
-  const match = event.date.match(/20\d{2}/g)
-  return match?.[match.length - 1] ?? "Earlier archive"
+  const match = event.date.match(/20\d{2}/g);
+  return match?.[match.length - 1] ?? "Earlier archive";
 }
 
-export default function EventsPage() {
-  const [openEventId, setOpenEventId] = useState<number | null>(null)
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState("2025-26")
+function SectionLabel({
+  children,
+  icon,
+}: {
+  children: ReactNode;
+  icon?: ReactNode;
+}) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#F26A36]/25 bg-[#F26A36]/[0.07] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#F26A36]">
+      {icon}
+      {children}
+    </span>
+  );
+}
 
-  const handleToggleParticipants = (eventId: number) => {
-    setOpenEventId((prevId) => (prevId === eventId ? null : eventId))
-  }
+function EventCard({
+  event,
+  index,
+  openEventId,
+  onToggleParticipants,
+  reduceMotion,
+}: {
+  event: Event;
+  index: number;
+  openEventId: number | null;
+  onToggleParticipants: (id: number) => void;
+  reduceMotion: boolean;
+}) {
+  const isFeatured = Boolean(event.featured);
+  const hasParticipants = Boolean(
+    event.participants && event.participants.length > 0,
+  );
 
-  const eventsForYear = (year: string) => {
-    if (year === "2025-26") return retainedRecentEvents
-    if (year === "2024-25") return events.filter((event) => eventYear(event) === "2024")
-    if (year === "2023-24") return events.filter((event) => eventYear(event) === "2023")
-    return events.filter((event) => eventYear(event) === "2022")
-  }
-
-  const renderEventCard = (event: Event) => {
-    const isFeatured = event.featured
-
-    return (
-      <motion.article
-        key={event.id}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#090a10] shadow-2xl transition-all duration-500 hover:border-indigo-500/40 hover:-translate-y-1 ${
-          isFeatured ? "lg:col-span-2" : "lg:col-span-1"
+  return (
+    <motion.article
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.55,
+        delay: reduceMotion ? 0 : (index % 3) * 0.07,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-colors duration-300 hover:border-[#F26A36]/40 ${
+        isFeatured ? "lg:col-span-2" : ""
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden bg-muted ${
+          isFeatured ? "aspect-[16/9] sm:aspect-[21/9]" : "aspect-[16/10]"
         }`}
       >
-        <div>
-          {/* Image Container */}
-          <div className={`relative overflow-hidden ${isFeatured ? "aspect-[16/9] sm:aspect-[21/9]" : "aspect-[16/10]"}`}>
-            <Image
-              src={event.image}
-              alt={event.title}
-              fill
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090a10] via-[#090a10]/30 to-transparent" />
+        <Image
+          src={event.image}
+          alt={event.title}
+          fill
+          sizes={
+            isFeatured
+              ? "(max-width: 1024px) 100vw, 66vw"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          }
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+        />
 
-            {/* Badges */}
-            <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
-              <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] backdrop-blur-md ${colorVariants[event.color]}`}>
-                {event.category}
-              </span>
-              {isFeatured && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-amber-300 backdrop-blur-md">
-                  <Sparkles className="h-3 w-3" /> Featured Milestone
-                </span>
-              )}
-            </div>
-          </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
 
-          {/* Content Body */}
-          <div className="p-6 md:p-8 space-y-4">
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                {eventYear(event)}
-              </span>
-              <span className="h-1 w-1 rounded-full bg-slate-600" />
-              <span className="text-[10px] font-medium text-indigo-400 truncate max-w-[200px]">
-                {event.participantsInfo}
-              </span>
-            </div>
+        <div className="absolute left-4 right-4 top-4 z-10 flex flex-wrap items-start justify-between gap-2">
+          <span
+            className={`inline-flex max-w-full rounded-full border px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] backdrop-blur-md ${
+              colorVariants[event.color]
+            }`}
+          >
+            {event.category}
+          </span>
 
-            <h3 className={`font-black tracking-tight text-white group-hover:text-indigo-200 transition-colors ${isFeatured ? "text-2xl sm:text-3xl md:text-4xl" : "text-xl sm:text-2xl"}`}>
-              {event.title}
-            </h3>
-
-            <p className="text-sm md:text-base leading-relaxed text-slate-300 font-normal">
-              {event.description}
-            </p>
-          </div>
+          {isFeatured && (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+              <Sparkles className="h-3 w-3 text-[#F26A36]" />
+              Featured
+            </span>
+          )}
         </div>
 
-        {/* Card Footer with Metadata & Actions */}
-        <div className="p-6 md:p-8 pt-0 space-y-4">
-          <div className="flex flex-wrap gap-y-2 gap-x-4 border-t border-white/10 pt-4 text-xs text-slate-400">
+        <div className="absolute bottom-4 left-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
+          <span>{eventYear(event)}</span>
+          <span className="h-1 w-1 rounded-full bg-[#F26A36]" />
+          <span>E-Cell SVCE</span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-7">
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <h3
+            className={`font-heading font-bold leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-[#F26A36] ${
+              isFeatured
+                ? "text-2xl sm:text-3xl md:text-4xl"
+                : "text-xl sm:text-2xl"
+            }`}
+          >
+            {event.title}
+          </h3>
+
+          <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#F26A36]" />
+        </div>
+
+        <p className="mb-6 text-sm leading-7 text-muted-foreground">
+          {event.description}
+        </p>
+
+        <div className="mt-auto space-y-4">
+          <div className="flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4 text-xs text-muted-foreground">
             {event.date && (
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <Calendar className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+              <span className="inline-flex items-center gap-2">
+                <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#F26A36]" />
                 {event.date}
               </span>
             )}
+
             {event.time && (
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <Clock className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+              <span className="inline-flex items-center gap-2">
+                <Clock3 className="h-3.5 w-3.5 shrink-0 text-[#F26A36]" />
                 {event.time}
               </span>
             )}
+
             {event.location && (
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <MapPin className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F26A36]" />
                 {event.location}
               </span>
             )}
           </div>
 
-          {/* Participants Table Dropdown if available */}
-          {event.participants && event.participants.length > 0 && (
-            <div className="pt-2">
+          {event.participantsInfo && (
+            <p className="border-l-2 border-[#F26A36]/50 pl-3 text-xs leading-relaxed text-muted-foreground">
+              {event.participantsInfo}
+            </p>
+          )}
+
+          {hasParticipants && (
+            <div className="border-t border-border pt-4">
               <button
                 type="button"
-                onClick={() => handleToggleParticipants(event.id)}
-                className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-300 hover:bg-indigo-500/20 transition-colors"
+                onClick={() => onToggleParticipants(event.id)}
+                aria-expanded={openEventId === event.id}
+                className="inline-flex items-center gap-2 rounded-full border border-[#F26A36]/30 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F26A36] transition-colors hover:bg-[#F26A36]/10"
               >
                 <Users className="h-3.5 w-3.5" />
-                {openEventId === event.id ? "Hide Participants" : "View Participants"}
+                {openEventId === event.id
+                  ? "Hide Participants"
+                  : "View Participants"}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    openEventId === event.id ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
               {openEventId === event.id && (
-                <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-1">
-                  <table className="min-w-full text-left text-xs sm:text-sm">
-                    <thead className="border-b border-white/10 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-background">
+                  <table className="min-w-full text-left text-xs">
+                    <thead className="border-b border-border text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
                       <tr>
-                        <th className="px-4 py-3">#</th>
-                        <th className="px-4 py-3">Name / Team</th>
-                        <th className="px-4 py-3">Class / Dept</th>
+                        <th className="px-3 py-3">#</th>
+                        <th className="px-3 py-3">Name / Team</th>
+                        <th className="px-3 py-3">Class / Dept</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {event.participants.map((participant, index) => (
-                        <tr key={participant.id} className="hover:bg-white/[0.02]">
-                          <td className="px-4 py-3 text-indigo-400 font-mono font-bold">{index + 1}</td>
-                          <td className="px-4 py-3 font-semibold text-slate-200">{participant.name}</td>
-                          <td className="px-4 py-3 text-slate-400">{participant.studentClass}</td>
+
+                    <tbody className="divide-y divide-border">
+                      {event.participants?.map((participant, participantIndex) => (
+                        <tr key={participant.id}>
+                          <td className="px-3 py-3 font-mono text-[#F26A36]">
+                            {String(participantIndex + 1).padStart(2, "0")}
+                          </td>
+                          <td className="px-3 py-3 font-semibold text-foreground">
+                            {participant.name}
+                            {participant.idea && (
+                              <span className="mt-1 block text-[11px] font-normal text-muted-foreground">
+                                {participant.idea}
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-3 py-3 text-muted-foreground">
+                            {participant.studentClass}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -668,163 +771,289 @@ export default function EventsPage() {
             </div>
           )}
         </div>
-      </motion.article>
-    )
-  }
+      </div>
+    </motion.article>
+  );
+}
+
+export default function EventsPage() {
+  const [openEventId, setOpenEventId] = useState<number | null>(null);
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState("2025-26");
+
+  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = shouldReduceMotion === true;
+
+  const eventsForYear = (year: string) => {
+    if (year === "2025-26") return retainedRecentEvents;
+    if (year === "2024-25") {
+      return events.filter((event) => eventYear(event) === "2024");
+    }
+    if (year === "2023-24") {
+      return events.filter((event) => eventYear(event) === "2023");
+    }
+    return events.filter((event) => eventYear(event) === "2022");
+  };
+
+  const renderEventCard = (event: Event, index: number) => (
+    <EventCard
+      key={event.id}
+      event={event}
+      index={index}
+      openEventId={openEventId}
+      onToggleParticipants={(id) =>
+        setOpenEventId((previous) => (previous === id ? null : id))
+      }
+      reduceMotion={reduceMotion}
+    />
+  );
+
+  const activeYearLabel =
+    academicYears.find((year) => year.id === selectedAcademicYear)?.label ??
+    "2025–26";
 
   return (
-    <div className="page-container relative min-h-screen overflow-x-hidden bg-[#050505] text-slate-100 font-sans">
-      {/* ── Hero Section ─────────────────────────────────────────────────── */}
-      <motion.section
-        className="relative min-h-[380px] overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-12 border-b border-white/10"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Background Visual Layer */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-full h-full">
-          <ParticleDriftBackground opacity={0.35} speed={0.35} density={0.6} size={0.9} />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]"
-          />
+    <main
+      id="main-content"
+      className="page-container relative min-h-screen overflow-x-hidden bg-background text-foreground topographic-bg"
+    >
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border px-6 pb-20 pt-36 sm:pt-40 md:px-12 md:pb-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#F26A36]/[0.07] blur-[110px]" />
+          <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#315F91]/[0.06] blur-[110px]" />
         </div>
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <p className="mb-4 inline-block text-[10px] font-bold uppercase tracking-[0.3em] text-indigo-400 border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 rounded-full">
-            EVENTS / E-CELL SVCE
-          </p>
-          <h1 className="mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white">
-            Events &amp; Experiences
-          </h1>
-          <motion.p
-            className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-400 font-normal"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            From startup pitches and innovation challenges to workshops, meetups and industry interactions, E-Cell SVCE creates experiences that turn ideas into action.
-          </motion.p>
-        </div>
-      </motion.section>
-
-      {/* ── Events Archive Section ─────────────────────────────────────────── */}
-      <div className="px-6 py-24 md:px-12">
-        <div className="mx-auto max-w-7xl">
-          {/* Header & Filter Controls */}
-          <div className="mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-8 border-b border-white/10">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.75 }}
+          className="relative mx-auto max-w-7xl"
+        >
+          <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_0.7fr]">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                BROWSE ARCHIVE
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                Academic-Year Events
-              </h2>
+              <SectionLabel icon={<CalendarDays className="h-3 w-3" />}>
+                E-CELL SVCE / EVENTS
+              </SectionLabel>
+
+              <h1 className="mt-8 max-w-5xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.055em] text-foreground sm:text-6xl md:text-7xl lg:text-[6.5rem]">
+                IDEAS IN
+                <br />
+                <span className="text-[#F26A36]">MOTION.</span>
+              </h1>
             </div>
 
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Academic years">
-              {academicYears.map((year) => (
-                <button
-                  key={year.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedAcademicYear === year.id}
-                  onClick={() => setSelectedAcademicYear(year.id)}
-                  className={`rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
-                    selectedAcademicYear === year.id
-                      ? "border border-indigo-500/40 bg-indigo-500/20 text-white shadow-[0_0_20px_rgba(99,102,241,0.2)]"
-                      : "border border-white/10 bg-[#090a10] text-slate-400 hover:border-white/20 hover:text-white"
-                  }`}
-                >
-                  {year.label}
-                </button>
-              ))}
+            <div className="max-w-md lg:justify-self-end lg:pb-3">
+              <p className="text-base leading-8 text-muted-foreground sm:text-lg">
+                From startup pitches and innovation challenges to workshops,
+                meetups and industry interactions, E-Cell SVCE creates
+                experiences that turn ideas into action.
+              </p>
+
+              <a
+                href="#event-archive"
+                className="mt-7 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#F26A36] transition-colors hover:text-foreground"
+              >
+                Explore the archive
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
-          {/* Active Academic Year Events Grid */}
-          <section aria-labelledby="recent-heading" className="space-y-8">
+          <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <span>Learn through experience</span>
+            <span className="hidden h-1 w-1 rounded-full bg-[#F26A36] sm:block" />
+            <span>Build with community</span>
+            <span className="hidden h-1 w-1 rounded-full bg-[#F26A36] sm:block" />
+            <span>Connect with industry</span>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Event Archive */}
+      <section
+        id="event-archive"
+        className="px-6 py-20 md:px-12 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex flex-col gap-8 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <SectionLabel icon={<Archive className="h-3 w-3" />}>
+                BROWSE THE ARCHIVE
+              </SectionLabel>
+
+              <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+                Every experience
+                <br className="hidden sm:block" /> leaves an impact.
+              </h2>
+            </div>
+
+            <div
+              className="flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Academic years"
+            >
+              {academicYears.map((year) => {
+                const isActive = selectedAcademicYear === year.id;
+
+                return (
+                  <button
+                    key={year.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setSelectedAcademicYear(year.id);
+                      setOpenEventId(null);
+                    }}
+                    className={`rounded-full border px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
+                      isActive
+                        ? "border-[#F26A36] bg-[#F26A36] text-white"
+                        : "border-border bg-transparent text-muted-foreground hover:border-[#F26A36]/50 hover:text-foreground"
+                    }`}
+                  >
+                    {year.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-400">
-                Showing:
-              </span>
-              <span className="text-xl font-black text-white">
-                {academicYears.find((year) => year.id === selectedAcademicYear)?.label}
+              <span className="h-2 w-2 rounded-full bg-[#F26A36]" />
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                Academic year
+              </p>
+              <span className="font-heading text-lg font-bold text-foreground">
+                {activeYearLabel}
               </span>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
-              {eventsForYear(selectedAcademicYear).map((event) => renderEventCard(event))}
-            </div>
-          </section>
+            <p className="text-xs text-muted-foreground">
+              {eventsForYear(selectedAcademicYear).length} events and
+              initiatives
+            </p>
+          </div>
 
-          {/* Historical Years Archive (When 2025-26 is selected) */}
+          <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            {eventsForYear(selectedAcademicYear).map((event, index) =>
+              renderEventCard(event, index),
+            )}
+          </div>
+
+          {eventsForYear(selectedAcademicYear).length === 0 && (
+            <div className="rounded-2xl border border-border bg-card px-6 py-16 text-center">
+              <p className="font-heading text-xl font-bold">
+                No events found for this period.
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Explore another academic year to browse more E-Cell activities.
+              </p>
+            </div>
+          )}
+
+          {/* Historical Archive */}
           {selectedAcademicYear === "2025-26" && (
-            <section aria-labelledby="historical-heading" className="mt-28 space-y-16">
-              <div className="border-t border-white/10 pt-16">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-indigo-400">
-                  HISTORICAL REPOSITORY
+            <section className="mt-28 border-t border-border pt-16">
+              <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <SectionLabel icon={<Archive className="h-3 w-3" />}>
+                    FROM THE ARCHIVES
+                  </SectionLabel>
+
+                  <h2 className="mt-5 font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+                    Looking back.
+                    <br />
+                    <span className="text-muted-foreground">
+                      Moving forward.
+                    </span>
+                  </h2>
                 </div>
-                <h2 id="historical-heading" className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                  Historical Archives
-                </h2>
+
+                <p className="max-w-sm text-sm leading-7 text-muted-foreground">
+                  A collection of earlier initiatives, competitions and
+                  experiences that helped shape the E-Cell community.
+                </p>
               </div>
 
               <div className="space-y-20">
                 {historicalYears.map((year) => {
-                  const yearEvents = events.filter((event) => eventYear(event) === year)
+                  const yearEvents = events.filter(
+                    (event) => eventYear(event) === year,
+                  );
+
                   return (
-                    <section key={year} aria-labelledby={`year-${year}`} className="space-y-8">
-                      <div className="flex items-center gap-4">
-                        <h3 id={`year-${year}`} className="text-2xl sm:text-3xl font-black text-white tracking-wider">
+                    <div key={year}>
+                      <div className="mb-7 flex items-center gap-4">
+                        <h3 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
                           {year}
                         </h3>
-                        <div className="h-px flex-grow bg-white/10" />
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-                          {yearEvents.length} {yearEvents.length === 1 ? "Event" : "Events"}
+
+                        <div className="h-px flex-1 bg-border" />
+
+                        <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                          {String(yearEvents.length).padStart(2, "0")}{" "}
+                          {yearEvents.length === 1 ? "EVENT" : "EVENTS"}
                         </span>
                       </div>
 
-                      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
-                        {yearEvents.map((event) => renderEventCard(event))}
+                      <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+                        {yearEvents.map((event, index) =>
+                          renderEventCard(event, index),
+                        )}
                       </div>
-                    </section>
-                  )
+                    </div>
+                  );
                 })}
               </div>
             </section>
           )}
 
-          {/* Bottom Callout Section */}
-          <section className="mt-28 relative overflow-hidden rounded-3xl border border-indigo-500/30 bg-[#090a10] p-8 sm:p-12 md:p-16 text-center shadow-2xl">
+          {/* Final CTA */}
+          <section className="relative mt-28 overflow-hidden rounded-3xl border border-[#F26A36]/25 bg-card px-7 py-14 sm:px-12 sm:py-16 md:px-16">
             <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_70%)]"
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#F26A36]/10 blur-[90px]"
             />
-            <div className="relative z-10 mx-auto max-w-3xl">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.25em] text-indigo-300">
-                JOIN THE COMMUNITY
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                Have an idea worth building?
+
+            <div className="relative z-10 max-w-3xl">
+              <SectionLabel>BE PART OF WHAT'S NEXT</SectionLabel>
+
+              <h2 className="mt-7 font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                Your idea could be
+                <br />
+                <span className="text-[#F26A36]">the next big thing.</span>
               </h2>
-              <p className="mx-auto mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-                Explore the E-Cell ecosystem, connect with the community and turn your next idea into action.
+
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+                Explore the E-Cell ecosystem, connect with the community and
+                take the first step towards building something meaningful.
               </p>
-              <div className="mt-8 flex justify-center">
-                <a
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
                   href="/about"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-indigo-500/30 bg-indigo-600 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_25px_rgba(99,102,241,0.3)] transition-all duration-300 hover:bg-indigo-500 hover:scale-[1.02]"
+                  className="inline-flex items-center gap-3 rounded-full bg-[#F26A36] px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.17em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#df5928]"
                 >
-                  Explore the Ecosystem <ArrowRight className="h-4 w-4" />
-                </a>
+                  Explore the Ecosystem
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-3 rounded-full border border-border px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.17em] text-foreground transition-colors hover:border-[#F26A36]/50 hover:text-[#F26A36]"
+                >
+                  Join E-Cell
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </section>
         </div>
-      </div>
-    </div>
-  )
+      </section>
+    </main>
+  );
 }
