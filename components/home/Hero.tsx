@@ -292,7 +292,7 @@ export default function Hero() {
                 className="absolute inset-0"
               >
                 <Image
-                  src="/images/hero-ecell.jpg"
+                  src="/images/hero-entrepreneurship.jpg"
                   alt="Students collaborating on ideas in a modern innovation workspace"
                   fill
                   priority
